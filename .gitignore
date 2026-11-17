@@ -1,0 +1,35 @@
+# dependencies
+node_modules/
+.pnp.*
+.venv/
+__pycache__/
+*.py[cod]
+
+# build output
+dist/
+build/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+
+# local secrets and env
+.env
+.env.*
+!.env.example
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# graphify: keep the graph, drop the cache and machine-local state
+graphify-out/cache/
+graphify-out/.graphify_root
+graphify-out/.graphify_labels.json.sig
+
+# logs
+*.log

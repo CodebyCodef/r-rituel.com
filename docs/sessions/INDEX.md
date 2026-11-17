@@ -1,0 +1,7 @@
+# Session Index
+
+Newest last. One row per log in this directory; read the last two to resume.
+
+| Date | Log | Focus | Next action |
+| --- | --- | --- | --- |
+| 2026-11-17 | [2026-11-17-bootstrap.md](2026-11-17-bootstrap.md) | Bootstrap repo, agent tooling, and memory layers | Run brainstorming for rrituel.com booking product, then accept ADR-0002 |
