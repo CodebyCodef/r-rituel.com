@@ -28,6 +28,35 @@ Rules that follow from those skills:
 4. Ask before choosing something expensive to reverse (stack, database, auth,
    payment provider). Record the answer as an ADR.
 
+## Design skills
+
+Installed project-locally in `.opencode/skills/` (plus `apple-design` in
+`.agents/skills/`). They are not optional polish — load them before writing UI.
+
+| Need | Skill |
+| --- | --- |
+| Pick a direction for the product category | `ui-ux-pro-max` (searchable styles, palettes, font pairings, stack rules) |
+| Any UI generation at all | `design-taste` — the anti-slop core |
+| One visual identity, chosen not averaged | a single genre pack: `quiet-luxury` or `editorial-minimal` |
+| Type, color, motion, copy | `taste-typography`, `taste-color`, `taste-motion`, `taste-ux-copy` |
+| Tokens and component anatomy | `taste-design-system` |
+| Accessibility floor | `taste-accessibility` |
+| Landing-page structure | `taste-landing-page` |
+| Reviewing finished work | `apple-design` (craft + platform conventions), `taste-design-review`, `taste-code-review` |
+| Frontend code hygiene | `taste-code-craft`, `taste-web-performance` |
+
+Rules that follow:
+
+- One genre pack per project. Mixing identities is how a site starts looking
+  generated.
+- Tokens, never hardcoded colors or spacing in components.
+- The forbidden defaults: indigo→purple gradients, centered hero with three
+  feature cards, Inter for everything, `rounded-2xl` on every surface.
+- No UI is "done" before it passes `taste-accessibility` (contrast, focus,
+  targets, reduced motion) and the design-taste pre-flight checklist.
+- `apple-design` reviews craft and conventions. It does not mean a web app
+  should imitate iOS chrome.
+
 ## Memory
 
 Three layers, each with a different job:
