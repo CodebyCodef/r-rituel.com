@@ -75,8 +75,8 @@ export default function HomePage() {
                 </p>
                 <h1 id="hero-h">Birebir danışmanlık, randevuyla.</h1>
                 <p className="t-lead">
-                  Tek kişilik görüşmeler. Takvimde boş olan saatleri görürsünüz; seçtiğiniz saat
-                  takvime işlenir, davet e-posta ile gelir.
+                  Psikoloji, yazılım, spor, günlük yaşam veya proje fikirleri — tek kişilik,
+                  odaklanmış görüşmeler. Takvimde boş olan saati seçin; davet e-posta ile gelir.
                 </p>
                 <div className="btn-row">
                   <Link className="btn btn--primary" href="/randevu">
@@ -128,7 +128,7 @@ export default function HomePage() {
           <div className="wrap">
             <div className="section-head">
               <h2 id="seanslar-h">Danışmanlık seansları</h2>
-              <p>İkisi de tek kişilik ve randevuyla.</p>
+              <p>İlk görüşmeyle başlayın ya da doğrudan konunuzu seçin. Hepsi birebir, randevuyla.</p>
             </div>
 
             <div className="grid fill">
