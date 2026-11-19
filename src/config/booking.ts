@@ -35,7 +35,7 @@ export const businessConfig: BusinessConfig = {
     {
       id: "intro-30",
       name: "İlk görüşme",
-      description: "Tanışma ve ihtiyacı netleştirme. 30 dakika, ücretsiz.",
+      description: "Tanışma ve ihtiyacı netleştirme. 30 dakika.",
       durationMinutes: 30,
       bufferAfterMinutes: 10,
     },
