@@ -33,3 +33,6 @@ graphify-out/.graphify_labels.json.sig
 
 # logs
 *.log
+
+# taste-skill build state (generated per build)
+.taste-skill/

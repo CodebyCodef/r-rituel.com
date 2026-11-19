@@ -69,3 +69,28 @@ name: apple-design
 2. Lay out two integration approaches and pick one (see `docs/specs/`).
 3. Write `docs/specs/2026-11-19-booking-design.md` and accept ADR-0002.
 4. Only then scaffold (writing-plans → first failing test).
+
+---
+
+## Update — same day, later in the session
+
+Replaced the design-taste family with a different upstream at the owner's
+request: [`Leonxlnx/taste-skill`](https://github.com/Leonxlnx/taste-skill)
+(`design-taste-frontend`, tasteskill 2.5.1, MIT).
+
+- Removed all 15 `madebymustafa/design-taste` skills, including the two genre
+  packs. Kept `ui-ux-pro-max` and `apple-design`.
+- Installed `design-taste-frontend` into `.agents/skills/` via
+  `npx skills add https://github.com/Leonxlnx/taste-skill --skill design-taste-frontend`
+  (4.3 MB, 107 files). It deals palette, type pairing and hero layout per page
+  kind, and ships a real-browser checker plus finish gate — so it replaces the
+  craft skills and removes the need to pick a genre pack by hand.
+- Verified prerequisites: Node v22.15.0, Chrome and Edge present.
+- `AGENTS.md` design section rewritten: page kind for R-Rituel is `service`
+  (photographs + typography, no shaders); checker command recorded.
+
+Trade accepted: the separate `taste-typography` / `taste-color` /
+`taste-accessibility` skills are gone. The new skill enforces contrast, edges,
+section height and placeholder text through `scripts/consistency.mjs`, so the
+coverage moved from prose rules to an automated gate.
+

@@ -30,30 +30,30 @@ Rules that follow from those skills:
 
 ## Design skills
 
-Installed project-locally in `.opencode/skills/` (plus `apple-design` in
-`.agents/skills/`). They are not optional polish — load them before writing UI.
+Installed project-locally: `.opencode/skills/` (UI/UX Pro Max family) and
+`.agents/skills/` (`design-taste-frontend`, `apple-design`). Not optional
+polish — load them before writing UI.
 
 | Need | Skill |
 | --- | --- |
-| Pick a direction for the product category | `ui-ux-pro-max` (searchable styles, palettes, font pairings, stack rules) |
-| Any UI generation at all | `design-taste` — the anti-slop core |
-| One visual identity, chosen not averaged | a single genre pack: `quiet-luxury` or `editorial-minimal` |
-| Type, color, motion, copy | `taste-typography`, `taste-color`, `taste-motion`, `taste-ux-copy` |
-| Tokens and component anatomy | `taste-design-system` |
-| Accessibility floor | `taste-accessibility` |
-| Landing-page structure | `taste-landing-page` |
-| Reviewing finished work | `apple-design` (craft + platform conventions), `taste-design-review`, `taste-code-review` |
-| Frontend code hygiene | `taste-code-craft`, `taste-web-performance` |
+| Pick a visual direction for the product category | `ui-ux-pro-max` (searchable styles, palettes, font pairings, stack rules) |
+| Building, redesigning, or restyling any page | `design-taste-frontend` — deals palette + type + hero layout, enforces one system and one section per screen, real photographs, then checks itself in a real browser |
+| Brand, logo, social assets | `brand`, `design`, `ui-styling` |
+| Reviewing craft and platform conventions | `apple-design` |
 
 Rules that follow:
 
-- One genre pack per project. Mixing identities is how a site starts looking
-  generated.
+- Load `design-taste-frontend` before writing any page. Start from its
+  `assets/starter.html` + `assets/system.css` unless the project already has a
+  stack, and let `scripts/start.mjs` deal the palette and type. Do not hand-pick
+  the defaults it exists to avoid.
+- R-Rituel's page kind is `service`: photographs, typography and flat colour.
+  No shaders, WebGL or scroll-scene effects on this site.
+- No page is "done" until its checker and finish gate are clean:
+  `node .agents/skills/design-taste-frontend/scripts/consistency.mjs <url> --page service`
 - Tokens, never hardcoded colors or spacing in components.
 - The forbidden defaults: indigo→purple gradients, centered hero with three
   feature cards, Inter for everything, `rounded-2xl` on every surface.
-- No UI is "done" before it passes `taste-accessibility` (contrast, focus,
-  targets, reduced motion) and the design-taste pre-flight checklist.
 - `apple-design` reviews craft and conventions. It does not mean a web app
   should imitate iOS chrome.
 
