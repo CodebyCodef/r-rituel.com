@@ -1,0 +1,73 @@
+import type { Interval } from "@/lib/slots";
+
+/**
+ * Gateway contracts for the two Google stores.
+ *
+ * Everything the booking service needs is expressed here, so the domain never
+ * touches `fetch`, a URL, or an access token, and tests can substitute an
+ * in-memory fake without mocking a module graph.
+ */
+
+export type AppointmentStatus = "confirmed" | "cancelled" | "moved";
+
+/** One row of the appointments ledger. Instants are UTC ISO strings. */
+export type AppointmentRow = {
+  id: string;
+  createdAt: string;
+  status: AppointmentStatus;
+  service: string;
+  startsAt: string;
+  endsAt: string;
+  timezone: string;
+  name: string;
+  email: string;
+  phone: string;
+  topic: string;
+  calendarEventId: string;
+  cancelToken: string;
+  notes: string;
+  idempotencyKey: string;
+};
+
+export type NewCalendarEvent = {
+  summary: string;
+  description: string;
+  start: Date;
+  end: Date;
+  /** IANA zone the event was described in; Google renders per attendee. */
+  timezone: string;
+  attendee: { email: string; name: string };
+};
+
+export interface CalendarGateway {
+  /** Blocks the calendar is already busy for, within `range`. */
+  listBusy(range: { start: Date; end: Date }): Promise<Interval[]>;
+  createEvent(input: NewCalendarEvent): Promise<{ id: string }>;
+  /** Idempotent: already-deleted events are not an error. */
+  deleteEvent(eventId: string): Promise<void>;
+}
+
+export interface LedgerGateway {
+  append(row: AppointmentRow): Promise<void>;
+  findById(id: string): Promise<AppointmentRow | null>;
+  findByIdempotencyKey(key: string): Promise<AppointmentRow | null>;
+  updateStatus(id: string, status: AppointmentStatus): Promise<void>;
+  /** Writes the header row if the sheet tab is empty. */
+  ensureHeader(): Promise<void>;
+}
+
+/** Any non-2xx from Google, carrying enough context to alert an operator. */
+export class GoogleApiError extends Error {
+  readonly status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = "GoogleApiError";
+    this.status = status;
+  }
+
+  /** The refresh token or scopes are no longer usable; a human must re-auth. */
+  get isAuthFailure(): boolean {
+    return this.status === 401 || this.status === 403;
+  }
+}

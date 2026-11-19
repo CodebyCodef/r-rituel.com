@@ -1,7 +1,7 @@
 # ADR-0002 — Technology stack
 
-- **Status:** Proposed — do not implement against this until it is Accepted
-- **Date:** 2026-11-17
+- **Status:** Accepted
+- **Date:** 2026-11-19 (proposed 2026-11-17)
 - **Deciders:** project owner
 
 ## Context
@@ -39,5 +39,38 @@ the open, instead of being assumed by the first file an agent creates.
 
 ## Decision
 
-_To be completed after the brainstorming session; summarize the chosen stack,
-the rejected options, and the migration path in one paragraph plus a table._
+Next.js 15 (App Router) with TypeScript on Vercel. Server route handlers own every
+Google call, so no credential ever reaches the browser. Styling is plain CSS with
+design tokens (no Tailwind, no component library), because the design skill's
+token system is the single authority and a utility framework would compete with
+it. Google APIs are called over REST with `fetch` rather than the `googleapis`
+package: one less dependency, and the adapter stays trivially fakeable in tests.
+Tests are Vitest.
+
+There is no application database. Calendar is the authority for time and Sheets
+for the record (ADR-0003).
+
+| Axis | Choice | Why |
+| --- | --- | --- |
+| Framework | Next.js 15 App Router | SEO for service pages, server routes for Google, one deploy target |
+| Language | TypeScript, strict | Time-zone and money bugs are typed away where possible |
+| Styling | Plain CSS + tokens | Design skill owns the system; no framework fighting it |
+| Data | Google Calendar + Google Sheets | ADR-0003 |
+| ORM | none | No relational store in v1 |
+| Auth | none for customers; OAuth for the single advisor | No accounts, no PII vault |
+| Payments | none in v1 | Not required to take a booking |
+| Email | Google Calendar invitation | No extra provider, no deliverability work |
+| Hosting | Vercel | Serverless handlers, cron for reconciliation |
+| Time | UTC instants + IANA zone | DST correctness |
+| Tests | Vitest | Fast, no browser needed for the domain logic |
+
+## Rejected options
+
+- **SvelteKit / Astro:** both viable; Next wins on the advisor's familiarity and
+  on route handlers living beside the pages that use them.
+- **Postgres + Prisma:** correct at ten advisors, overkill and an extra thing to
+  operate at one.
+- **Tailwind:** would duplicate the design token layer and encourage the
+  `rounded-2xl` defaults the design skill bans.
+- **`googleapis` SDK:** large for five endpoints; direct REST keeps the adapter
+  small and testable.
