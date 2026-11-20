@@ -682,22 +682,22 @@
     "semantic_hash": "92769695811fde6016039f47e9087d9f"
   },
   "src/app/api/availability/route.ts": {
-    "mtime": 1795086578.538461,
-    "seen": 1795092307.0255756,
-    "ast_hash": "c9ac73f78586e1d157c47911d54aff2c",
-    "semantic_hash": "c9ac73f78586e1d157c47911d54aff2c"
+    "mtime": 1795194454.5164888,
+    "seen": 1795198069.72627,
+    "ast_hash": "bdd0a4caa85cdee9edc41cace7fb9696",
+    "semantic_hash": ""
   },
   "src/app/api/bookings/route.ts": {
-    "mtime": 1795086578.5408883,
-    "seen": 1795092307.02591,
-    "ast_hash": "2e2822ac58984942c90867bc16dce5c7",
-    "semantic_hash": "2e2822ac58984942c90867bc16dce5c7"
+    "mtime": 1795194454.5164888,
+    "seen": 1795198069.726274,
+    "ast_hash": "65b7e87c43358a143c281200af802998",
+    "semantic_hash": ""
   },
   "src/app/booking/[id]/actions.ts": {
-    "mtime": 1795086628.8263266,
-    "seen": 1795092307.0262523,
-    "ast_hash": "ca5cf99737643b25559342897fb17063",
-    "semantic_hash": "ca5cf99737643b25559342897fb17063"
+    "mtime": 1795194460.2891657,
+    "seen": 1795198069.7262766,
+    "ast_hash": "993c44d4098fe53a9a1aa58754e0dc90",
+    "semantic_hash": ""
   },
   "src/app/booking/[id]/cancel-form.tsx": {
     "mtime": 1795086628.8263266,
@@ -706,34 +706,34 @@
     "semantic_hash": "39e9f87848689fd80a68dfe13dea23cd"
   },
   "src/app/booking/[id]/page.tsx": {
-    "mtime": 1795086628.827355,
-    "seen": 1795092307.0269175,
-    "ast_hash": "4dc7c34c34a915d549a5b13fa16e7c32",
-    "semantic_hash": "4dc7c34c34a915d549a5b13fa16e7c32"
+    "mtime": 1795194460.3043373,
+    "seen": 1795198069.7262824,
+    "ast_hash": "e83428078e0a4a80b64dc4f514f34cf1",
+    "semantic_hash": ""
   },
   "src/app/layout.tsx": {
-    "mtime": 1795089657.688635,
-    "seen": 1795092307.027252,
-    "ast_hash": "8e388cd0d90cac7d9bae6c5ce9ebd20f",
-    "semantic_hash": "8e388cd0d90cac7d9bae6c5ce9ebd20f"
+    "mtime": 1795197643.7839077,
+    "seen": 1795198069.7262838,
+    "ast_hash": "ee56c6ba3dbf5eb525e6b3a6e864f05c",
+    "semantic_hash": ""
   },
   "src/app/page.tsx": {
-    "mtime": 1795193248.6087868,
-    "seen": 1795193391.2701576,
-    "ast_hash": "97f3876aaff2b08b92112863ed16b873",
+    "mtime": 1795196384.4849553,
+    "seen": 1795198069.7262852,
+    "ast_hash": "411795d3c58c030a54c80e98c3c4143c",
     "semantic_hash": ""
   },
   "src/app/randevu/booking-flow.tsx": {
-    "mtime": 1795086608.3945465,
-    "seen": 1795092307.0278957,
-    "ast_hash": "353e4b8e26b94fd7e1bfc576c209ae97",
-    "semantic_hash": "353e4b8e26b94fd7e1bfc576c209ae97"
+    "mtime": 1795195895.622476,
+    "seen": 1795198069.7262866,
+    "ast_hash": "26fb259579830b9ae93d34cd6a174a1d",
+    "semantic_hash": ""
   },
   "src/app/randevu/page.tsx": {
-    "mtime": 1795086608.3945465,
-    "seen": 1795092307.0282345,
-    "ast_hash": "263b5113d0ad209805dec63b853656ac",
-    "semantic_hash": "263b5113d0ad209805dec63b853656ac"
+    "mtime": 1795194742.6114464,
+    "seen": 1795198069.7262878,
+    "ast_hash": "1eb39ded6e667c6f26a0819aa7e1dbde",
+    "semantic_hash": ""
   },
   "src/components/monogram.tsx": {
     "mtime": 1795086510.6884668,
@@ -742,10 +742,10 @@
     "semantic_hash": "6f9e5cf969685a524f7188a2cda275e0"
   },
   "src/components/site-header.tsx": {
-    "mtime": 1795089654.1353896,
-    "seen": 1795092307.0288985,
-    "ast_hash": "96290c1753b650695be813741b3b506b",
-    "semantic_hash": "96290c1753b650695be813741b3b506b"
+    "mtime": 1795194529.801968,
+    "seen": 1795198069.726291,
+    "ast_hash": "1de9f1277dcfb6f9de2db82e9769c21c",
+    "semantic_hash": ""
   },
   "src/config/booking.ts": {
     "mtime": 1795095384.8573303,
@@ -2410,9 +2410,9 @@
     "semantic_hash": ""
   },
   "docs/sessions/INDEX.md": {
-    "mtime": 1795084902.6014917,
-    "seen": 1795094630.9050505,
-    "ast_hash": "073a97d9b44507efddd346f8defc2714",
+    "mtime": 1795193476.8398843,
+    "seen": 1795198069.7267296,
+    "ast_hash": "984bb180d6b2275e00c89ebea944806a",
     "semantic_hash": ""
   },
   "docs/sessions/_template.md": {
@@ -2509,6 +2509,30 @@
     "mtime": 1795193174.2210886,
     "seen": 1795193391.2714875,
     "ast_hash": "36a5d5a64a69eba1f99f6223695b8384",
+    "semantic_hash": ""
+  },
+  "src/lib/server/demo.ts": {
+    "mtime": 1795194446.3089123,
+    "seen": 1795198069.7263162,
+    "ast_hash": "a5d91bc44fe9ea52e09d4c37141f9231",
+    "semantic_hash": ""
+  },
+  "src/lib/server/resolve.test.ts": {
+    "mtime": 1795194825.004962,
+    "seen": 1795198069.72632,
+    "ast_hash": "3ea64b9dd3a2842814e1b553737fd347",
+    "semantic_hash": ""
+  },
+  "src/lib/server/resolve.ts": {
+    "mtime": 1795194446.3089123,
+    "seen": 1795198069.7263217,
+    "ast_hash": "3cafded552914330f8aa854b9b26a0c6",
+    "semantic_hash": ""
+  },
+  "docs/sessions/2026-11-20-graphify-setup.md": {
+    "mtime": 1795193472.3594556,
+    "seen": 1795198069.7267275,
+    "ast_hash": "483a1d87be34612e3f43d0cf95108296",
     "semantic_hash": ""
   },
   "package-lock.json": {

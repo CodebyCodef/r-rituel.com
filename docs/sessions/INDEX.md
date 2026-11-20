@@ -6,3 +6,5 @@ Newest last. One row per log in this directory; read the last two to resume.
 | --- | --- | --- | --- |
 | 2026-11-17 | [2026-11-17-bootstrap.md](2026-11-17-bootstrap.md) | Bootstrap repo, agent tooling, and memory layers | Run brainstorming for rrituel.com booking product, then accept ADR-0002 |
 | 2026-11-19 | [2026-11-19-design-skills.md](2026-11-19-design-skills.md) | Advisor product direction + UI/UX, design-taste, apple-design skills | Decide Google Calendar source-of-truth vs mirror; provide logo file |
+| 2026-11-20 | [2026-11-20-graphify-setup.md](2026-11-20-graphify-setup.md) | Graphify structural memory built and committed | `graphify update .` after code changes; commit graph.json + GRAPH_REPORT.md |
+| 2026-11-20 | [2026-11-20-booking-flow-and-design.md](2026-11-20-booking-flow-and-design.md) | One-screen booking form, demo backend, design gate 38→1 FAIL | Answer domain/Turkish-copy questions; add `.env.local` and verify a real Google booking; commit |
