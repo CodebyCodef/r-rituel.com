@@ -1,17 +1,17 @@
 # Graph Report - R-Rituel  (2026-11-20)
 
 ## Corpus Check
-- 152 files · ~945,876 words
+- 153 files · ~946,446 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 73 file(s) not represented in the graph (top: .csv 53, .css 14, (none) 5)
 
 ## Summary
-- 2837 nodes · 5631 edges · 136 communities (106 shown, 30 thin omitted)
+- 2840 nodes · 5638 edges · 120 communities (97 shown, 23 thin omitted)
 - Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 320 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `9b750ab2`
+- Built from commit: `7939e765`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -53,11 +53,11 @@
 - slots.ts
 - _select_palette_for_mode
 - package.json
-- TestTokenizer
+- test_core.py
 - moments/lib.js
 - layout/check.mjs
 - read_rows
-- TestThresholdGate
+- test_relevance_evaluator.py
 - spacing
 - TestTailwindConfigGenerator
 - public/assets/motion/motion.js
@@ -75,10 +75,10 @@
 - .generate_config_string
 - shader
 - CatalogRefreshTest
-- BM25
-- cip/core.py
+- test_core_data_quality.py
+- csv
 - radius
-- logo/search.py
+- argparse
 - TestWebStackFreshness
 - pick.js
 - run
@@ -90,59 +90,43 @@
 - die
 - block
 - TestDomainDetection
-- .generate
-- split_values
+- render-html.py
+- test_data_contracts.py
 - card
-- TestBm25CoreBehavior
+- TestNativeDesktopStackFreshness
 - mount
 - inject-brand-context.cjs
-- TestNativeDesktopStackFreshness
+- button
 - glCap
-- die
+- _check_font_catalog
 - ._base_config
 - sync-brand-to-tokens.cjs
-- csv
+- test_text_layout_resilience.py
 - button
 - duration
 - ref_node_fs
 - refsOf
-- BM25
+- _filter_anti_patterns_for_mode
 - BM25
 - BM25
 - sweepWidth
-- TestFixtureValidation
-- .write_config
+- primary-hover
+- logo/core.py
 - .add_colors
 - mount
-- .add_plugins
 - .recommend_plugins
 - vercel.json
-- BM25
 - radius
 - lg
 - sm
-- reconcile/route.ts
+- deps.ts
 - layout.tsx
-- shaderLint
-- opencode.json
-- padding-y
-- xl
 - none
 - TestFixtureValidation
-- lifecycle
 - 16
 - 1
 - 3
-- 8
-- destructive
-- destructive-foreground
-- muted
-- primary-foreground
-- ring
-- secondary-foreground
-- next-env.d.ts
 - backgrounds.js
-- layout-check.js
 
 ## God Nodes (most connected - your core abstractions)
 1. `lib()` - 148 edges
@@ -171,7 +155,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (136 total, 30 thin omitted)
+## Communities (120 total, 23 thin omitted)
 
 ### Community 0 - "lib"
 Cohesion: 0.06
@@ -226,19 +210,19 @@ Cohesion: 0.05
 Nodes (37): args, base, children, dot, FAMILY, files, fp, gateDir (+29 more)
 
 ### Community 13 - "booking.test.ts"
-Cohesion: 0.07
-Nodes (26): vitest, BookingDeps, config, deps(), now, TestDeps, validInput, base (+18 more)
+Cohesion: 0.08
+Nodes (24): BookingDeps, config, deps(), now, TestDeps, validInput, AppointmentRow, CalendarEventSnapshot (+16 more)
 
 ### Community 14 - "DesignSystemGenerator"
 Cohesion: 0.06
 Nodes (35): clamp(), coarse(), damp(), ease, fitLine(), fontsReady(), gl(), glBudget (+27 more)
 
 ### Community 15 - "slide_search_core.py"
-Cohesion: 0.11
-Nodes (16): format_context(), format_result(), main(), calculate_pattern_break(), detect_domain(), get_background_config(), get_color_for_emotion(), get_layout_for_goal() (+8 more)
+Cohesion: 0.08
+Nodes (17): format_context(), format_result(), main(), BM25, calculate_pattern_break(), detect_domain(), get_background_config(), get_color_for_emotion() (+9 more)
 
 ### Community 16 - "gate.mjs"
-Cohesion: 0.14
+Cohesion: 0.13
 Nodes (27): officeHours, Weekday, windowsFor(), getAvailability(), slotsForDate(), addDays(), CalendarDate, eachDate() (+19 more)
 
 ### Community 17 - "scenes/lib.js"
@@ -250,8 +234,8 @@ Cohesion: 0.09
 Nodes (30): nextConfig, next, react, metadata, viewport, HomePage(), PHOTOS, screen() (+22 more)
 
 ### Community 19 - "validate_data.py"
-Cohesion: 0.06
-Nodes (44): read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons, TestCurrentReactGuidance, TestSemanticColors, TestGeneratedCatalogContract, _catalog_date(), _check_app_interface_contract() (+36 more)
+Cohesion: 0.11
+Nodes (28): _catalog_date(), _check_app_interface_contract(), _check_catalog_contract(), _check_catalog_summary(), _check_chart_contract(), _check_color_contract(), _check_core_data_contract(), _check_file() (+20 more)
 
 ### Community 20 - "csv"
 Cohesion: 0.08
@@ -266,20 +250,20 @@ Cohesion: 0.09
 Nodes (31): BASE_UNIFORMS, CALM_SPOTS, clamp(), config, cssToHex(), DEFAULT_PALETTE, FOCAL, FOCAL_BY_ID (+23 more)
 
 ### Community 23 - "shared.js"
-Cohesion: 0.10
-Nodes (8): test_sync_parses_bundled_starter_template(), format_brief(), format_results(), main(), main(), _run(), test_flags_hardcoded_hex_sharing_line_with_token(), test_token_only_line_reports_no_violation()
+Cohesion: 0.09
+Nodes (5): test_sync_parses_bundled_starter_template(), main(), _run(), test_flags_hardcoded_hex_sharing_line_with_token(), test_token_only_line_reports_no_violation()
 
 ### Community 24 - "re"
-Cohesion: 0.08
-Nodes (17): generate_html(), get_deliverable_info(), get_image_base64(), main(), apply_color(), apply_viewbox_size(), extract_svgs(), generate_batch() (+9 more)
+Cohesion: 0.10
+Nodes (13): apply_color(), apply_viewbox_size(), extract_svgs(), generate_batch(), generate_icon(), generate_sizes(), load_env(), main() (+5 more)
 
 ### Community 26 - "_palette_is_dark"
 Cohesion: 0.18
 Nodes (4): _palette_is_dark(), _relative_luminance(), TestEndToEndCoherence, TestLuminance
 
 ### Community 27 - "fx.js"
-Cohesion: 0.14
-Nodes (30): createGoogleCalendar(), GoogleCalendarDeps, asArray(), asObject(), asString(), authHeaders(), columnLetter(), JsonObject (+22 more)
+Cohesion: 0.08
+Nodes (33): vitest, mocks, createGoogleCalendar(), GoogleCalendarDeps, base, asArray(), asObject(), asString() (+25 more)
 
 ### Community 28 - "shoot.mjs"
 Cohesion: 0.08
@@ -294,12 +278,12 @@ Cohesion: 0.13
 Nodes (12): get_context(), is_allowed_exception(), is_allowed_rgba(), is_inside_block(), load_css_variables(), main(), print_result(), print_summary() (+4 more)
 
 ### Community 31 - "booking.test.ts"
-Cohesion: 0.10
-Nodes (26): args, buildIndex(), checkFilters(), commands, ENUMS, FX, gallery(), INDEX (+18 more)
+Cohesion: 0.09
+Nodes (35): args, buildIndex(), CDP, checkFilters(), commands, die(), ENUMS, findChrome() (+27 more)
 
 ### Community 32 - "design_system.py"
-Cohesion: 0.05
-Nodes (20): ansi_ljust(), _detect_page_type(), format_ascii_box(), format_markdown(), format_master_md(), format_page_override_md(), generate_design_system(), _generate_intelligent_overrides() (+12 more)
+Cohesion: 0.08
+Nodes (12): ansi_ljust(), _detect_page_type(), format_ascii_box(), format_master_md(), format_page_override_md(), _generate_intelligent_overrides(), hex_to_ansi(), persist_design_system() (+4 more)
 
 ### Community 33 - "effects.mjs"
 Cohesion: 0.08
@@ -317,17 +301,25 @@ Nodes (4): _contrast_ratio(), _derive_dark_palette(), _select_palette_for_mode()
 Cohesion: 0.12
 Nodes (15): clamp(), ease, inCard(), phone(), reduced(), scrub(), still(), stillWhy() (+7 more)
 
+### Community 37 - "test_core.py"
+Cohesion: 0.08
+Nodes (6): format_markdown(), generate_design_system(), TestBm25CoreBehavior, TestDiagnosticsContracts, TestPersistence, TestTokenizer
+
 ### Community 38 - "moments/lib.js"
-Cohesion: 0.16
-Nodes (22): dynamic, GET(), dynamic, POST(), BusinessConfig, businessConfig, failureResponse(), messageOf() (+14 more)
+Cohesion: 0.14
+Nodes (26): dynamic, GET(), dynamic, POST(), dynamic, GET(), businessConfig, failureResponse() (+18 more)
 
 ### Community 39 - "layout/check.mjs"
 Cohesion: 0.09
 Nodes (19): args, child, chrome, defaultProfile(), guard, here, { heroes }, kill() (+11 more)
 
 ### Community 40 - "read_rows"
-Cohesion: 0.19
-Nodes (3): read_rows(), TestLandingAndStackContract, TestReasoningContract
+Cohesion: 0.17
+Nodes (3): _resolve_dial(), read_rows(), TestReasoningContract
+
+### Community 41 - "test_relevance_evaluator.py"
+Cohesion: 0.12
+Nodes (3): TestFixtureValidation, TestMetricMath, TestThresholdGate
 
 ### Community 42 - "spacing"
 Cohesion: 0.19
@@ -338,8 +330,8 @@ Cohesion: 0.13
 Nodes (11): _e(), generate_chart_slide(), generate_cta_slide(), generate_deck(), generate_metrics_slide(), generate_problem_slide(), generate_solution_slide(), generate_testimonial_slide() (+3 more)
 
 ### Community 44 - "public/assets/motion/motion.js"
-Cohesion: 0.09
-Nodes (22): $type, $value, $type, $value, $type, $value, $type, $value (+14 more)
+Cohesion: 0.06
+Nodes (34): $type, $value, $type, $value, $type, $value, $type, $value (+26 more)
 
 ### Community 45 - "sleep"
 Cohesion: 0.19
@@ -350,7 +342,7 @@ Cohesion: 0.22
 Nodes (14): cropTo(), deadIoPass(), glFallbackPass(), hiddenNow(), hiddenWalk(), lose(), narrowPass(), reducedPass() (+6 more)
 
 ### Community 48 - "lib/booking.ts"
-Cohesion: 0.13
+Cohesion: 0.12
 Nodes (27): cancelAppointment(), CancelForm(), dynamic, load(), ManagePage(), metadata, PROBLEM_COPY, screen() (+19 more)
 
 ### Community 50 - "pick.mjs"
@@ -362,8 +354,8 @@ Cohesion: 0.16
 Nodes (9): generate_css_for_background(), get_background_image(), get_curated_images(), get_overlay_css(), get_pexels_search_url(), load_backgrounds_config(), load_brand_colors(), main() (+1 more)
 
 ### Community 52 - "runWidth"
-Cohesion: 0.11
-Nodes (19): $type, $value, background, foreground, muted-foreground, primary, primary-hover, secondary (+11 more)
+Cohesion: 0.06
+Nodes (31): $type, $value, background, destructive, destructive-foreground, foreground, muted, muted-foreground (+23 more)
 
 ### Community 53 - "argparse"
 Cohesion: 0.15
@@ -389,21 +381,29 @@ Nodes (16): $type, $value, $type, $value, $type, $value, $type, $value (+8 more)
 Cohesion: 0.23
 Nodes (15): compile(), fallbackCSS(), grainCSS(), HAS_WEBGL(), hashSeed(), prepareHost(), rng(), shader() (+7 more)
 
-### Community 61 - "cip/core.py"
-Cohesion: 0.10
-Nodes (11): detect_domain(), get_cip_brief(), _load_csv(), search(), search_all(), _search_csv(), detect_domain(), _load_csv() (+3 more)
+### Community 60 - "test_core_data_quality.py"
+Cohesion: 0.13
+Nodes (11): read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons, TestCurrentReactGuidance, TestSemanticColors, _check_typography_contract(), _configured_font_names(), contrast_ratio() (+3 more)
+
+### Community 61 - "csv"
+Cohesion: 0.12
+Nodes (7): BM25, detect_domain(), get_cip_brief(), _load_csv(), search(), search_all(), _search_csv()
 
 ### Community 62 - "radius"
 Cohesion: 0.20
 Nodes (11): calculateCompliance(), colorDistance(), displayPalette(), extractHexColors(), findNearestBrandColor(), fs, generateImageMagickCommand(), hexToRgb() (+3 more)
+
+### Community 63 - "argparse"
+Cohesion: 0.15
+Nodes (5): format_brief(), format_results(), main(), format_output(), generate_design_brief()
 
 ### Community 65 - "pick.js"
 Cohesion: 0.25
 Nodes (13): checkManifest(), formatBytes(), formatOutput(), fs, main(), parseFilename(), path, RULES (+5 more)
 
 ### Community 66 - "run"
-Cohesion: 0.19
-Nodes (14): $type, $value, $type, $value, $type, $value, primitive, radius (+6 more)
+Cohesion: 0.12
+Nodes (23): $type, $value, lg, sm, $type, $value, $type, $value (+15 more)
 
 ### Community 69 - ".test_node_check_parses_generated_config"
 Cohesion: 0.28
@@ -415,11 +415,15 @@ Nodes (13): addressMod, basicsMod, motionMod, rhythmMod, visualMod, browserCheck
 
 ### Community 72 - "die"
 Cohesion: 0.15
-Nodes (12): component, $type, $value, dark, semantic, $schema, $type, $value (+4 more)
+Nodes (12): $type, $value, dark, semantic, primitive, $schema, $type, $value (+4 more)
 
-### Community 76 - "split_values"
-Cohesion: 0.47
-Nodes (3): split_values(), style_identities(), TestStyleIdentityContract
+### Community 75 - "render-html.py"
+Cohesion: 0.23
+Nodes (4): generate_html(), get_deliverable_info(), get_image_base64(), main()
+
+### Community 76 - "test_data_contracts.py"
+Cohesion: 0.11
+Nodes (9): apply_decision_rules(), _object_without_duplicates(), parse_decision_rules(), _validate_action(), split_values(), style_identities(), TestLandingAndStackContract, TestStyleIdentityContract (+1 more)
 
 ### Community 77 - "card"
 Cohesion: 0.26
@@ -433,25 +437,25 @@ Nodes (8): args, fs, minimal, MINIMAL_TOKENS, path, projectRoot, tokensPath, wra
 Cohesion: 0.24
 Nodes (11): extensions, formatReport(), fs, getFiles(), main(), parseArgs(), path, patterns (+3 more)
 
-### Community 81 - "TestNativeDesktopStackFreshness"
-Cohesion: 0.20
-Nodes (12): $type, $value, bg, bg, padding, shadow, card, bg (+4 more)
+### Community 81 - "button"
+Cohesion: 0.06
+Nodes (45): $type, $value, $type, $value, bg, fg, font-size, hover-bg (+37 more)
 
 ### Community 82 - "glCap"
-Cohesion: 0.14
-Nodes (6): _filter_anti_patterns_for_mode(), _query_wants_dark(), _resolve_color_mode(), _style_is_dark_primary(), TestAntiPatternGating, TestModeResolution
+Cohesion: 0.23
+Nodes (4): _query_wants_dark(), _resolve_color_mode(), _style_is_dark_primary(), TestModeResolution
 
-### Community 83 - "die"
-Cohesion: 0.27
-Nodes (9): CDP, die(), findChrome(), inProject(), launch(), perf(), serve(), shot() (+1 more)
+### Community 83 - "_check_font_catalog"
+Cohesion: 0.39
+Nodes (4): TestGeneratedCatalogContract, _check_font_catalog(), _imported_weights(), _valid_google_fonts_exclusion_source()
 
 ### Community 84 - "._base_config"
 Cohesion: 0.31
 Nodes (10): extractColorsFromTable(), extractCoreAttributes(), extractHexColors(), extractImageStyle(), extractTypography(), extractVoice(), fs, generatePromptAddition() (+2 more)
 
-### Community 86 - "csv"
-Cohesion: 0.06
-Nodes (7): _rows(), TestNativeDesktopStackFreshness, TestMetricMath, read_rows(), read_rows(), TestTextLayoutDataContracts, TestTextLayoutRetrieval
+### Community 86 - "test_text_layout_resilience.py"
+Cohesion: 0.18
+Nodes (3): read_rows(), TestTextLayoutDataContracts, TestTextLayoutRetrieval
 
 ### Community 87 - "button"
 Cohesion: 0.29
@@ -469,10 +473,6 @@ Nodes (8): adjustBrightness(), { execFileSync }, extractColorsFromMarkdown(), fs
 Cohesion: 0.36
 Nodes (9): flattenTokens(), fs, generateCSS(), generateTailwind(), main(), parseArgs(), path, resolveReference() (+1 more)
 
-### Community 92 - "BM25"
-Cohesion: 0.20
-Nodes (10): fg, font-size, hover-bg, button, $type, $value, $type, $value (+2 more)
-
 ### Community 93 - "BM25"
 Cohesion: 0.20
 Nodes (10): fast, normal, slow, $type, $value, $type, $value, duration (+2 more)
@@ -485,6 +485,14 @@ Nodes (6): authUrl, env, exchange(), ADR-0003, SCOPES, server
 Cohesion: 0.22
 Nodes (9): attrs(), cssRefs(), jsRefs(), kindOf(), local(), metas(), refsOf(), stripRef() (+1 more)
 
+### Community 96 - "primary-hover"
+Cohesion: 0.67
+Nodes (3): primary-hover, $type, $value
+
+### Community 97 - "logo/core.py"
+Cohesion: 0.12
+Nodes (6): BM25, detect_domain(), _load_csv(), search(), search_all(), _search_csv()
+
 ### Community 98 - ".add_colors"
 Cohesion: 0.29
 Nodes (8): bySev(), clean(), groupLike(), lostFindings(), mergeCut(), runSweep(), sweepWidth(), takePage()
@@ -492,10 +500,6 @@ Nodes (8): bySev(), clean(), groupLike(), lostFindings(), mergeCut(), runSweep()
 ### Community 99 - "mount"
 Cohesion: 0.24
 Nodes (11): compose(), get(), load(), mount(), mountAll(), normalizePalette(), paletteKind(), parseJSON() (+3 more)
-
-### Community 100 - ".add_plugins"
-Cohesion: 0.29
-Nodes (8): padding-x, input, $type, $value, focus-ring, padding-x, $type, $value
 
 ### Community 104 - ".recommend_plugins"
 Cohesion: 0.43
@@ -513,25 +517,9 @@ Nodes (6): codeOnly(), hashOf(), kitIndex(), kitTwin(), norm(), staticChecks()
 Cohesion: 0.33
 Nodes (6): freshProfile(), inProject(), opt(), profileBase(), roundsArg(), str()
 
-### Community 111 - "reconcile/route.ts"
-Cohesion: 0.12
-Nodes (10): dynamic, GET(), LedgerGateway, reconcile(), RECONCILE_LOOKBACK_HOURS, ReconcileDeps, ReconcileResult, ADR-0003 (+2 more)
-
-### Community 113 - "shaderLint"
-Cohesion: 0.60
-Nodes (5): $type, $value, border, border, border
-
-### Community 114 - "opencode.json"
-Cohesion: 0.60
-Nodes (5): radius, radius, radius, $type, $value
-
-### Community 115 - "padding-y"
-Cohesion: 0.60
-Nodes (5): lg, $type, $value, lg, lg
-
-### Community 116 - "xl"
-Cohesion: 0.60
-Nodes (5): sm, sm, sm, $type, $value
+### Community 111 - "deps.ts"
+Cohesion: 0.35
+Nodes (6): createBookingId(), createCancelToken(), alertOnGoogleError(), createDemoBookingDeps(), createBookingDeps(), requireEnv()
 
 ### Community 117 - "none"
 Cohesion: 0.50
@@ -540,10 +528,6 @@ Nodes (4): glslIn(), isGLSL(), lintGLSL(), shaderLint()
 ### Community 118 - "TestFixtureValidation"
 Cohesion: 0.50
 Nodes (3): instructions, plugins, $schema
-
-### Community 119 - "lifecycle"
-Cohesion: 0.67
-Nodes (4): padding-y, padding-y, $type, $value
 
 ### Community 120 - "16"
 Cohesion: 0.67
@@ -557,56 +541,20 @@ Nodes (4): $type, $value, none, none
 Cohesion: 1.00
 Nodes (3): lifecycle(), loop(), sync()
 
-### Community 123 - "8"
-Cohesion: 0.67
-Nodes (3): $type, $value, 16
-
-### Community 124 - "destructive"
-Cohesion: 0.67
-Nodes (3): $type, $value, 1
-
-### Community 125 - "destructive-foreground"
-Cohesion: 0.67
-Nodes (3): $type, $value, 3
-
-### Community 126 - "muted"
-Cohesion: 0.67
-Nodes (3): $type, $value, 8
-
-### Community 127 - "primary-foreground"
-Cohesion: 0.67
-Nodes (3): destructive, $type, $value
-
-### Community 128 - "ring"
-Cohesion: 0.67
-Nodes (3): destructive-foreground, $type, $value
-
-### Community 129 - "secondary-foreground"
-Cohesion: 0.67
-Nodes (3): muted, $type, $value
-
-### Community 130 - "next-env.d.ts"
-Cohesion: 0.67
-Nodes (3): primary-foreground, $type, $value
-
 ### Community 131 - "backgrounds.js"
 Cohesion: 0.67
 Nodes (3): ring, $type, $value
 
-### Community 132 - "layout-check.js"
-Cohesion: 0.67
-Nodes (3): secondary-foreground, $type, $value
-
 ## Knowledge Gaps
 - **4 isolated node(s):** `ADR-0003`, `ADR-0003`, `ADR-0003`, `ADR-0003`
-  These have ≤1 connection - possible missing edges. (Counts symbols only; 1075 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **30 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges. (Counts symbols only; 1077 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **23 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `vitest` connect `booking.test.ts` to `effects.mjs`, `moments/lib.js`, `reconcile/route.ts`, `gate.mjs`, `argparse`?**
-  _High betweenness centrality (0.054) - this node is a cross-community bridge._
+- **Why does `vitest` connect `fx.js` to `effects.mjs`, `moments/lib.js`, `booking.test.ts`, `deps.ts`, `gate.mjs`, `argparse`?**
+  _High betweenness centrality (0.055) - this node is a cross-community bridge._
 - **Are the 51 inferred relationships involving `lib()` (e.g. with `arrive()` and `audit()`) actually correct?**
   _`lib()` has 51 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `ADR-0003`, `ADR-0003`, `ADR-0003` to the rest of the system?**
@@ -614,7 +562,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `lib` be split into smaller, more focused modules?**
   _Cohesion score 0.05791505791505792 - nodes in this community are weakly interconnected._
 - **Why does `lib()` connect `lib` to `ui.js`?**
-  _High betweenness centrality (0.051) - this node is a cross-community bridge._
+  _High betweenness centrality (0.038) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `TailwindConfigGenerator` (e.g. with `TestGeneratedConfigIsValidJs` and `TestTailwindConfigGenerator`) actually correct?**
   _`TailwindConfigGenerator` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Should `diagram.js` be split into smaller, more focused modules?**
