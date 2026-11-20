@@ -177,6 +177,20 @@ describe("createGoogleCalendar.getEvent", () => {
     }
   });
 
+  it("returns null for a cancelled event returned with HTTP 200", async () => {
+    const { fetchImpl } = recorder([
+      jsonResponse({
+        id: "evt_1",
+        status: "cancelled",
+        start: { dateTime: "2026-11-21T07:30:00+03:00" },
+        end: { dateTime: "2026-11-21T08:00:00+03:00" },
+      }),
+    ]);
+    const calendar = createGoogleCalendar({ ...base, fetch: fetchImpl });
+
+    await expect(calendar.getEvent("evt_1")).resolves.toBeNull();
+  });
+
   it("throws a typed error carrying the HTTP status for other failures", async () => {
     const { fetchImpl } = recorder([jsonResponse({ error: { message: "denied" } }, 403)]);
     const calendar = createGoogleCalendar({ ...base, fetch: fetchImpl });

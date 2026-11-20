@@ -135,4 +135,16 @@ describe("reconcile", () => {
     await expect(reconcile({ calendar, ledger, now: NOW })).rejects.toBeInstanceOf(GoogleApiError);
     expect(ledger.rows[0]?.status).toBe("confirmed");
   });
+
+  it("propagates a 400 invalid_grant refresh-token failure", async () => {
+    const { calendar, ledger } = setup([row()]);
+    calendar.getEvent = async () => {
+      throw new GoogleApiError("OAuth token refresh: invalid_grant", 400, "invalid_grant");
+    };
+
+    await expect(reconcile({ calendar, ledger, now: NOW })).rejects.toMatchObject({
+      isAuthFailure: true,
+    });
+    expect(ledger.rows[0]?.status).toBe("confirmed");
+  });
 });

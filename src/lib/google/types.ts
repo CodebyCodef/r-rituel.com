@@ -66,15 +66,24 @@ export interface LedgerGateway {
 /** Any non-2xx from Google, carrying enough context to alert an operator. */
 export class GoogleApiError extends Error {
   readonly status: number;
+  /** Google's machine-readable code, e.g. `invalid_grant` on the OAuth endpoint. */
+  readonly reason: string | null;
 
-  constructor(message: string, status: number) {
+  constructor(message: string, status: number, reason: string | null = null) {
     super(message);
     this.name = "GoogleApiError";
     this.status = status;
+    this.reason = reason;
   }
 
-  /** The refresh token or scopes are no longer usable; a human must re-auth. */
+  /** The refresh token or client credentials are no longer usable; re-auth. */
   get isAuthFailure(): boolean {
-    return this.status === 401 || this.status === 403;
+    if (this.status === 401 || this.status === 403) return true;
+    // The OAuth token endpoint answers 400 invalid_grant when a refresh token
+    // expires, is revoked, or the consent app is still in testing mode.
+    return (
+      this.status === 400 &&
+      (this.reason === "invalid_grant" || this.reason === "invalid_client")
+    );
   }
 }

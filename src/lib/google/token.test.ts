@@ -50,9 +50,18 @@ describe("createAccessTokenProvider", () => {
 
   it("surfaces a revoked refresh token as an auth failure", async () => {
     const fetchImpl = (async () =>
-      new Response(JSON.stringify({ error: "invalid_grant" }), { status: 400 })) as typeof fetch;
+      new Response(
+        JSON.stringify({
+          error: "invalid_grant",
+          error_description: "Token has been expired or revoked.",
+        }),
+        { status: 400 },
+      )) as typeof fetch;
     const getAccessToken = createAccessTokenProvider({ ...base, fetch: fetchImpl });
 
-    await expect(getAccessToken()).rejects.toBeInstanceOf(GoogleApiError);
+    const failure = await getAccessToken().catch((error: unknown) => error);
+    expect(failure).toBeInstanceOf(GoogleApiError);
+    expect((failure as GoogleApiError).isAuthFailure).toBe(true);
+    expect((failure as GoogleApiError).reason).toBe("invalid_grant");
   });
 });

@@ -32,9 +32,14 @@ export async function readResponse(response: Response, context: string): Promise
   const text = await response.text();
   const body = parseJson(text);
   if (!response.ok) {
-    const error = asObject(asObject(body)?.error);
-    const message = asString(error?.message) ?? response.statusText;
-    throw new GoogleApiError(`${context}: ${message}`, response.status);
+    const root = asObject(body);
+    const error = asObject(root?.error);
+    // OAuth errors use a top-level `error` string; Google API errors wrap the
+    // code under `error`. Both must reach isAuthFailure for operator alerting.
+    const reason = asString(root?.error) ?? asString(error?.status) ?? asString(error?.code) ?? null;
+    const message =
+      asString(error?.message) ?? asString(root?.error_description) ?? response.statusText;
+    throw new GoogleApiError(`${context}: ${message}`, response.status, reason);
   }
   return body;
 }

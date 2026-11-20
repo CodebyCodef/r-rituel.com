@@ -56,6 +56,9 @@ export function createGoogleCalendar(deps: GoogleCalendarDeps): CalendarGateway 
       });
       if (response.status === 404 || response.status === 410) return null;
       const body = asObject(await readResponse(response, "Calendar events.get"));
+      // events.get returns deleted events with HTTP 200 and status "cancelled".
+      // Treat that as deletion so the Sheet row is marked cancelled too.
+      if (asString(body?.status) === "cancelled") return null;
       const start = asString(asObject(body?.start)?.dateTime);
       const end = asString(asObject(body?.end)?.dateTime);
       const startMs = start ? Date.parse(start) : NaN;

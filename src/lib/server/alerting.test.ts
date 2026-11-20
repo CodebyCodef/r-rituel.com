@@ -21,6 +21,19 @@ describe("alertOnGoogleError", () => {
     });
   });
 
+  it("alerts on an expired refresh token reported as 400 invalid_grant", () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const failure = new GoogleApiError("OAuth token refresh: invalid_grant", 400, "invalid_grant");
+
+    alertOnGoogleError("booking", failure);
+
+    expect(log).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(String(log.mock.calls[0]?.[0]))).toMatchObject({
+      alert: "google_auth_failure",
+      status: 400,
+    });
+  });
+
   it("stays silent for non-auth failures", () => {
     const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
 
