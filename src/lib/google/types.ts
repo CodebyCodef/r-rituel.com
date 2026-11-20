@@ -29,6 +29,9 @@ export type AppointmentRow = {
   idempotencyKey: string;
 };
 
+/** The times that matter to reconciliation, normalised to UTC ISO strings. */
+export type CalendarEventSnapshot = { start: string; end: string };
+
 export type NewCalendarEvent = {
   summary: string;
   description: string;
@@ -42,6 +45,8 @@ export type NewCalendarEvent = {
 export interface CalendarGateway {
   /** Blocks the calendar is already busy for, within `range`. */
   listBusy(range: { start: Date; end: Date }): Promise<Interval[]>;
+  /** The event's current times, or null when it has been deleted. */
+  getEvent(eventId: string): Promise<CalendarEventSnapshot | null>;
   createEvent(input: NewCalendarEvent): Promise<{ id: string }>;
   /** Idempotent: already-deleted events are not an error. */
   deleteEvent(eventId: string): Promise<void>;
@@ -51,6 +56,8 @@ export interface LedgerGateway {
   append(row: AppointmentRow): Promise<void>;
   findById(id: string): Promise<AppointmentRow | null>;
   findByIdempotencyKey(key: string): Promise<AppointmentRow | null>;
+  /** Confirmed rows starting at or after `since`, for reconciliation. */
+  listConfirmed(since: Date): Promise<AppointmentRow[]>;
   updateStatus(id: string, status: AppointmentStatus): Promise<void>;
   /** Writes the header row if the sheet tab is empty. */
   ensureHeader(): Promise<void>;

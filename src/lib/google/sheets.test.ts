@@ -152,6 +152,30 @@ describe("createSheetsLedger.updateStatus", () => {
   });
 });
 
+describe("createSheetsLedger.listConfirmed", () => {
+  const sheetRow = (overrides: Partial<AppointmentRow> = {}): string[] => {
+    const merged = { ...row, ...overrides };
+    return SHEET_COLUMNS.map((column) => String(merged[toKey(column)]));
+  };
+
+  it("returns only confirmed rows starting at or after the cutoff", async () => {
+    const values = [
+      SHEET_COLUMNS.slice(),
+      sheetRow(),
+      sheetRow({ id: "bkg_2", status: "cancelled" }),
+      sheetRow({ id: "bkg_3", startsAt: "2026-11-20T07:30:00.000Z" }),
+      sheetRow({ id: "bkg_4", startsAt: "not-a-date" }),
+      sheetRow({ id: "bkg_5", startsAt: "2026-11-21T00:00:00.000Z" }),
+    ];
+    const { fetchImpl } = recorder([json({ values })]);
+    const ledger = createSheetsLedger({ ...base, fetch: fetchImpl });
+
+    const found = await ledger.listConfirmed(new Date("2026-11-21T00:00:00.000Z"));
+
+    expect(found.map((candidate) => candidate.id)).toEqual(["bkg_1", "bkg_5"]);
+  });
+});
+
 function toKey(column: string): keyof AppointmentRow {
   const map: Record<string, keyof AppointmentRow> = {
     id: "id",

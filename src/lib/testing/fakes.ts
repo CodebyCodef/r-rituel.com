@@ -46,6 +46,12 @@ export function createFakeCalendar(): FakeCalendar {
       return api.busy.map((block) => ({ start: new Date(block.start), end: new Date(block.end) }));
     },
 
+    async getEvent(id: string) {
+      const event = events.get(id);
+      if (!event) return null;
+      return { start: event.start.toISOString(), end: event.end.toISOString() };
+    },
+
     async createEvent(input: NewCalendarEvent) {
       sequence += 1;
       const id = `evt_${sequence}`;
@@ -96,6 +102,14 @@ export function createFakeLedger(): FakeLedger {
 
     async findByIdempotencyKey(key: string) {
       return rows.find((row) => row.idempotencyKey !== "" && row.idempotencyKey === key) ?? null;
+    },
+
+    async listConfirmed(since: Date) {
+      const cutoff = since.getTime();
+      return rows.filter((row) => {
+        const start = Date.parse(row.startsAt);
+        return row.status === "confirmed" && !Number.isNaN(start) && start >= cutoff;
+      });
     },
 
     async updateStatus(id: string, status: AppointmentRow["status"]) {

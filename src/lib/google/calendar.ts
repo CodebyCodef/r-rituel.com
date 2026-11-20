@@ -1,6 +1,6 @@
 import type { Interval } from "@/lib/slots";
 import { asArray, asObject, asString, authHeaders, readResponse } from "./http";
-import type { CalendarGateway, NewCalendarEvent } from "./types";
+import type { CalendarEventSnapshot, CalendarGateway, NewCalendarEvent } from "./types";
 
 const DEFAULT_BASE = "https://www.googleapis.com/calendar/v3";
 
@@ -47,6 +47,23 @@ export function createGoogleCalendar(deps: GoogleCalendarDeps): CalendarGateway 
         }
         return [interval];
       });
+    },
+
+    async getEvent(eventId: string): Promise<CalendarEventSnapshot | null> {
+      const response = await deps.fetch(`${calendarPath}/events/${encodeURIComponent(eventId)}`, {
+        method: "GET",
+        headers: authHeaders(await deps.getAccessToken()),
+      });
+      if (response.status === 404 || response.status === 410) return null;
+      const body = asObject(await readResponse(response, "Calendar events.get"));
+      const start = asString(asObject(body?.start)?.dateTime);
+      const end = asString(asObject(body?.end)?.dateTime);
+      const startMs = start ? Date.parse(start) : NaN;
+      const endMs = end ? Date.parse(end) : NaN;
+      if (Number.isNaN(startMs) || Number.isNaN(endMs)) {
+        throw new Error("Calendar events.get returned no start/end");
+      }
+      return { start: new Date(startMs).toISOString(), end: new Date(endMs).toISOString() };
     },
 
     async createEvent(input: NewCalendarEvent): Promise<{ id: string }> {

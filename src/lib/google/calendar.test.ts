@@ -149,3 +149,45 @@ describe("createGoogleCalendar.deleteEvent", () => {
     await expect(calendar.deleteEvent("gone")).resolves.toBeUndefined();
   });
 });
+
+describe("createGoogleCalendar.getEvent", () => {
+  it("returns the event's UTC start and end and encodes the id", async () => {
+    const { calls, fetchImpl } = recorder([
+      jsonResponse({
+        id: "evt_1",
+        start: { dateTime: "2026-11-21T07:30:00+03:00" },
+        end: { dateTime: "2026-11-21T08:00:00+03:00" },
+      }),
+    ]);
+    const calendar = createGoogleCalendar({ ...base, fetch: fetchImpl });
+
+    await expect(calendar.getEvent("evt 1")).resolves.toEqual({
+      start: "2026-11-21T04:30:00.000Z",
+      end: "2026-11-21T05:00:00.000Z",
+    });
+    expect(calls[0]?.init?.method).toBe("GET");
+    expect(calls[0]?.url).toContain("/events/evt%201");
+  });
+
+  it("returns null when the event has been deleted", async () => {
+    for (const status of [404, 410]) {
+      const { fetchImpl } = recorder([new Response(null, { status })]);
+      const calendar = createGoogleCalendar({ ...base, fetch: fetchImpl });
+      await expect(calendar.getEvent("gone")).resolves.toBeNull();
+    }
+  });
+
+  it("throws a typed error carrying the HTTP status for other failures", async () => {
+    const { fetchImpl } = recorder([jsonResponse({ error: { message: "denied" } }, 403)]);
+    const calendar = createGoogleCalendar({ ...base, fetch: fetchImpl });
+
+    await expect(calendar.getEvent("evt_1")).rejects.toBeInstanceOf(GoogleApiError);
+  });
+
+  it("throws when Google returns no start time", async () => {
+    const { fetchImpl } = recorder([jsonResponse({ id: "evt_1", end: { dateTime: "2026-11-21T05:00:00Z" } })]);
+    const calendar = createGoogleCalendar({ ...base, fetch: fetchImpl });
+
+    await expect(calendar.getEvent("evt_1")).rejects.toThrow("no start/end");
+  });
+});

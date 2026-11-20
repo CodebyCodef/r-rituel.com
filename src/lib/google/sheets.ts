@@ -155,6 +155,18 @@ export function createSheetsLedger(deps: SheetsLedgerDeps): LedgerGateway {
       return find((row) => row.idempotencyKey !== "" && row.idempotencyKey === key);
     },
 
+    async listConfirmed(since: Date): Promise<AppointmentRow[]> {
+      const { header, rows } = await readGrid();
+      const cutoff = since.getTime();
+      return rows
+        .map((values) => toRow(header, values))
+        .filter((candidate): candidate is AppointmentRow => candidate !== null)
+        .filter((candidate) => {
+          const start = Date.parse(candidate.startsAt);
+          return candidate.status === "confirmed" && !Number.isNaN(start) && start >= cutoff;
+        });
+    },
+
     async updateStatus(id: string, status: AppointmentStatus): Promise<void> {
       const { header, rows } = await readGrid();
       const statusColumn = header.indexOf("status");
