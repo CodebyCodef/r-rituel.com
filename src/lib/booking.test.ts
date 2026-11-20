@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { createBooking, cancelBooking, getAvailability, getBooking, type BookingDeps } from "./booking";
-import type { AppointmentRow } from "./google/types";
+import { GoogleApiError, type AppointmentRow } from "./google/types";
 import { createFakeCalendar, createFakeLedger, type FakeCalendar, type FakeLedger } from "./testing/fakes";
 import type { BusinessConfig } from "@/config/booking";
 
@@ -205,6 +205,24 @@ describe("getAvailability", () => {
     expect(result.ok).toBe(false);
     if (result.ok) return;
     expect(result.error.code).toBe("upstream_error");
+  });
+
+  it("hands the original auth error to the operator hook", async () => {
+    const upstream = new GoogleApiError("token expired", 401);
+    const onUpstreamError = vi.fn();
+    const d = deps({ onUpstreamError });
+    d.calendar.listBusy = async () => {
+      throw upstream;
+    };
+
+    const result = await getAvailability(d, {
+      serviceId: "intro-30",
+      from: "2026-11-21",
+      days: 1,
+    });
+
+    expect(result.ok).toBe(false);
+    expect(onUpstreamError).toHaveBeenCalledExactlyOnceWith(upstream);
   });
 });
 

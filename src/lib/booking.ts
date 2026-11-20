@@ -21,6 +21,8 @@ export type BookingDeps = {
   newToken: () => string;
   /** Origin used to build the customer's manage link, e.g. https://rrituel.com */
   siteUrl: string;
+  /** Optional operator hook for upstream failures; production wires an alert. */
+  onUpstreamError?: (error: unknown) => void;
 };
 
 export type FieldIssue = "required" | "invalid" | "too_short" | "too_long";
@@ -46,6 +48,12 @@ const fail = (code: Extract<BookingFailure, { message: string }>["code"], messag
 
 const messageOf = (error: unknown): string =>
   error instanceof Error ? error.message : String(error);
+
+/** Map an upstream failure, giving the server a chance to alert an operator. */
+function upstreamError(deps: BookingDeps, error: unknown) {
+  deps.onUpstreamError?.(error);
+  return fail("upstream_error", messageOf(error));
+}
 
 const MAX_TOPIC_LENGTH = 1000;
 const MAX_PHONE_LENGTH = 40;
@@ -183,7 +191,7 @@ export async function createBooking(
   try {
     slots = await slotsForDate(deps, service, date, now);
   } catch (error) {
-    return fail("upstream_error", messageOf(error));
+    return upstreamError(deps, error);
   }
 
   const slot = slots.find((candidate) => candidate.start.getTime() === startsAt.getTime());
@@ -204,7 +212,7 @@ export async function createBooking(
       attendee: { email: input.email.trim(), name: input.name.trim() },
     });
   } catch (error) {
-    return fail("upstream_error", messageOf(error));
+    return upstreamError(deps, error);
   }
 
   const row: AppointmentRow = {
@@ -230,7 +238,7 @@ export async function createBooking(
   } catch (error) {
     // Compensation, not cleanup: the event must not outlive a missing record.
     await deps.calendar.deleteEvent(event.id).catch(() => undefined);
-    return fail("upstream_error", messageOf(error));
+    return upstreamError(deps, error);
   }
 
   return { ok: true, value: { booking: row, manageUrl, created: true } };
@@ -272,7 +280,7 @@ export async function getAvailability(
     });
   } catch (error) {
     // Never guess at availability: a blind list can only produce a double booking.
-    return fail("upstream_error", messageOf(error));
+    return upstreamError(deps, error);
   }
 
   const available = dates
@@ -330,13 +338,13 @@ export async function cancelBooking(
   try {
     if (row.calendarEventId) await deps.calendar.deleteEvent(row.calendarEventId);
   } catch (error) {
-    return fail("upstream_error", messageOf(error));
+    return upstreamError(deps, error);
   }
 
   try {
     await deps.ledger.updateStatus(row.id, "cancelled");
   } catch (error) {
-    return fail("upstream_error", messageOf(error));
+    return upstreamError(deps, error);
   }
 
   return { ok: true, value: { ...row, status: "cancelled" } };

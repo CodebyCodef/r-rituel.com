@@ -4,6 +4,7 @@ import { createGoogleCalendar } from "@/lib/google/calendar";
 import { createSheetsLedger } from "@/lib/google/sheets";
 import { createAccessTokenProvider } from "@/lib/google/token";
 import { createBookingId, createCancelToken } from "@/lib/ids";
+import { alertOnGoogleError } from "./alerting";
 
 /**
  * Production wiring. Nothing above this file knows about `process.env`.
@@ -43,6 +44,7 @@ export function createBookingDeps(overrides: Partial<BookingDeps> = {}): Booking
     newId: createBookingId,
     newToken: createCancelToken,
     siteUrl: process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000",
+    onUpstreamError: (error) => alertOnGoogleError("booking", error),
     ...overrides,
   };
 }
