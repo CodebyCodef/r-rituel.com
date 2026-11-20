@@ -342,7 +342,7 @@ export async function cancelBooking(
   }
 
   try {
-    await deps.ledger.updateStatus(row.id, "cancelled");
+    await deps.ledger.deleteRow(row.id);
   } catch (error) {
     return upstreamError(deps, error);
   }

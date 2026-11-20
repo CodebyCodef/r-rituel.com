@@ -59,6 +59,7 @@ export interface LedgerGateway {
   /** Confirmed rows starting at or after `since`, for reconciliation. */
   listConfirmed(since: Date): Promise<AppointmentRow[]>;
   updateStatus(id: string, status: AppointmentStatus): Promise<void>;
+  deleteRow(id: string): Promise<void>;
   /** Writes the header row if the sheet tab is empty. */
   ensureHeader(): Promise<void>;
 }

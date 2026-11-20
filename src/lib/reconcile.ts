@@ -36,7 +36,7 @@ export async function reconcile(deps: ReconcileDeps): Promise<ReconcileResult> {
     try {
       const event = await deps.calendar.getEvent(row.calendarEventId);
       if (!event) {
-        await deps.ledger.updateStatus(row.id, "cancelled");
+        await deps.ledger.deleteRow(row.id);
         result.cancelled += 1;
       } else if (event.start !== row.startsAt) {
         await deps.ledger.updateStatus(row.id, "moved");

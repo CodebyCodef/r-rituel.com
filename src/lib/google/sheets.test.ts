@@ -152,6 +152,54 @@ describe("createSheetsLedger.updateStatus", () => {
   });
 });
 
+describe("createSheetsLedger.deleteRow", () => {
+  it("deletes the row via batchUpdate deleteDimension", async () => {
+    const values = [
+      SHEET_COLUMNS.slice(),
+      SHEET_COLUMNS.map((column) => String(row[toKey(column)])),
+    ];
+    const metadata = {
+      sheets: [{ properties: { sheetId: 12345, title: "Appointments" } }],
+    };
+    const { calls, fetchImpl } = recorder([
+      json({ values }),
+      json(metadata),
+      json({}),
+    ]);
+    const ledger = createSheetsLedger({ ...base, fetch: fetchImpl });
+
+    await ledger.deleteRow("bkg_1");
+
+    const batchCall = calls.find((c) => c.url.includes(":batchUpdate"));
+    expect(batchCall).toBeDefined();
+    expect(batchCall?.init?.method).toBe("POST");
+    const payload = JSON.parse(String(batchCall?.init?.body));
+    expect(payload).toEqual({
+      requests: [
+        {
+          deleteDimension: {
+            range: {
+              sheetId: 12345,
+              dimension: "ROWS",
+              startIndex: 1,
+              endIndex: 2,
+            },
+          },
+        },
+      ],
+    });
+  });
+
+  it("does nothing when the row is not found", async () => {
+    const { calls, fetchImpl } = recorder([json({ values: [SHEET_COLUMNS.slice()] })]);
+    const ledger = createSheetsLedger({ ...base, fetch: fetchImpl });
+
+    await ledger.deleteRow("missing");
+
+    expect(calls).toHaveLength(1);
+  });
+});
+
 describe("createSheetsLedger.listConfirmed", () => {
   const sheetRow = (overrides: Partial<AppointmentRow> = {}): string[] => {
     const merged = { ...row, ...overrides };

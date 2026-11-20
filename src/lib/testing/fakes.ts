@@ -117,6 +117,11 @@ export function createFakeLedger(): FakeLedger {
       if (row) row.status = status;
     },
 
+    async deleteRow(id: string) {
+      const index = rows.findIndex((candidate) => candidate.id === id);
+      if (index !== -1) rows.splice(index, 1);
+    },
+
     async ensureHeader() {
       // The fake has no header; nothing to do.
     },

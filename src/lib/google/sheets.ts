@@ -185,6 +185,54 @@ export function createSheetsLedger(deps: SheetsLedgerDeps): LedgerGateway {
       );
     },
 
+    async deleteRow(id: string): Promise<void> {
+      const { header, rows } = await readGrid();
+      const idColumn = header.indexOf("id");
+      if (idColumn === -1) return;
+
+      const rowIndex = rows.findIndex((values) => values[idColumn] === id);
+      if (rowIndex === -1) return;
+
+      const startRow = rowIndex + 1;
+      const endRow = startRow + 1;
+
+      const metadata = asObject(
+        await request(
+          `${sheetUrl}?fields=sheets.properties(sheetId,title)`,
+          await authInit("GET"),
+          "Sheets getMetadata",
+        ),
+      );
+      const sheetList = asArray(metadata?.sheets);
+      let targetSheetId = 0;
+      for (const item of sheetList) {
+        const props = asObject(asObject(item)?.properties);
+        if (props?.title === deps.tab) {
+          targetSheetId = typeof props.sheetId === "number" ? props.sheetId : Number(props.sheetId) || 0;
+          break;
+        }
+      }
+
+      await request(
+        `${sheetUrl}:batchUpdate`,
+        await authInit("POST", {
+          requests: [
+            {
+              deleteDimension: {
+                range: {
+                  sheetId: targetSheetId,
+                  dimension: "ROWS",
+                  startIndex: startRow,
+                  endIndex: endRow,
+                },
+              },
+            },
+          ],
+        }),
+        "Sheets batchUpdate.deleteDimension",
+      );
+    },
+
     async ensureHeader(): Promise<void> {
       const { header } = await readGrid();
       if (header.length > 0) return;

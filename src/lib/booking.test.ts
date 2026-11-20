@@ -242,7 +242,7 @@ describe("cancelBooking", () => {
     if (!result.ok) return;
     expect(result.value.status).toBe("cancelled");
     expect(d.calendar.events.size).toBe(0);
-    expect(d.ledger.rows[0]?.status).toBe("cancelled");
+    expect(d.ledger.rows).toHaveLength(0);
   });
 
   it("refuses a wrong token and leaves the appointment alone", async () => {
@@ -263,7 +263,7 @@ describe("cancelBooking", () => {
 
     expect(second.ok).toBe(false);
     if (second.ok) return;
-    expect(second.error.code).toBe("already_cancelled");
+    expect(second.error.code).toBe("not_found");
     expect(d.calendar.deleted).toHaveLength(1);
   });
 

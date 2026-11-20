@@ -44,13 +44,13 @@ function setup(rows: AppointmentRow[], eventStarts: Record<string, string> = {})
 const NOW = () => new Date("2026-11-21T12:00:00.000Z");
 
 describe("reconcile", () => {
-  it("marks a row cancelled when its calendar event has been deleted", async () => {
+  it("deletes a row when its calendar event has been deleted", async () => {
     const { calendar, ledger } = setup([row()]);
 
     const result = await reconcile({ calendar, ledger, now: NOW });
 
     expect(result).toEqual({ scanned: 1, cancelled: 1, moved: 0, errors: 0 });
-    expect(ledger.rows[0]?.status).toBe("cancelled");
+    expect(ledger.rows).toHaveLength(0);
   });
 
   it("marks a row moved when the calendar event start changed", async () => {
@@ -105,7 +105,7 @@ describe("reconcile", () => {
     const result = await reconcile({ calendar, ledger, now: NOW });
 
     expect(result.scanned).toBe(1);
-    expect(ledger.rows.find((candidate) => candidate.id === "bkg_recent")?.status).toBe("cancelled");
+    expect(ledger.rows.find((candidate) => candidate.id === "bkg_recent")).toBeUndefined();
     expect(ledger.rows.find((candidate) => candidate.id === "bkg_stale")?.status).toBe("confirmed");
   });
 
@@ -123,7 +123,7 @@ describe("reconcile", () => {
     const result = await reconcile({ calendar, ledger, now: NOW });
 
     expect(result).toEqual({ scanned: 2, cancelled: 1, moved: 0, errors: 1 });
-    expect(ledger.rows.find((candidate) => candidate.id === "bkg_good")?.status).toBe("cancelled");
+    expect(ledger.rows.find((candidate) => candidate.id === "bkg_good")).toBeUndefined();
   });
 
   it("propagates a Google auth failure instead of counting it", async () => {
