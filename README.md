@@ -11,7 +11,7 @@ not chosen yet (see `docs/adr/0002-tech-stack.md`, pending).
 | --- | --- |
 | `AGENTS.md` | How agents (and people) work in this repo. Start here. |
 | `opencode.json` | OpenCode project config (Superpowers plugin). |
-| `.opencode/skills/` | Project skills: `graphify`, `session-memory`. |
+| `.opencode/skills/` | Project skills: `graphify`, `session-memory`, `caveman` (terse chat output). |
 | `docs/adr/` | Architecture decision records, numbered, immutable once accepted. |
 | `docs/specs/` | Agreed product/technical designs from the brainstorming phase. |
 | `docs/sessions/` | Session logs and their index: durable episodic memory. |

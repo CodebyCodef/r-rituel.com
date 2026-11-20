@@ -64,6 +64,28 @@ $ git commit ... 08e242f 4 files changed
 3. (Optional) Set GEMINI_API_KEY/GOOGLE_API_KEY → `graphify label` for real
    community names.
 
+## Update — same session: caveman skill installed
+
+Owner asked for the upstream caveman skill at
+`JuliusBrussee/caveman/skills/caveman/SKILL.md` to lower chat output tokens.
+
+- Copied `SKILL.md` verbatim to `.opencode/skills/caveman/`; added upstream
+  `LICENSE` (Apache-2.0) and `NOTICE`. Verified byte-exact via `git hash-object`
+  against GitHub blob SHAs: SKILL.md `9a94044…`, LICENSE `d645695…`, NOTICE
+  `5b6c031…`.
+- `AGENTS.md` — new "Output voice (caveman)" section: activation phrases,
+  chat-prose-only scope, precedence over verification output/docs, no-hook
+  status caveat, missing `ultracave`/`megacave` aliases.
+- `README.md` — repository map now lists `caveman`.
+
+Decision: single-file install, not the full plugin (no hooks, CLI, Go engine,
+or aliases). Rationale: the request was one skill file; the full plugin is
+large and its hook/alias machinery is not needed here. No ADR — reversible
+markdown change, cheap to remove.
+
+Caveat recorded: caveman cuts chat output only; input tokens (instructions,
+file reads, tool output) are unchanged.
+
 ## Handy commands
 
 ```powershell
@@ -72,4 +94,7 @@ graphify query "<question>"
 graphify explain "<symbol>"
 graphify update .
 git rev-parse HEAD   # compare to GRAPH_REPORT.md "Built from commit"
+
+# verify vendored files are byte-exact to upstream
+git hash-object .opencode/skills/caveman/SKILL.md
 ```

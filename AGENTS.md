@@ -28,6 +28,21 @@ Rules that follow from those skills:
 4. Ask before choosing something expensive to reverse (stack, database, auth,
    payment provider). Record the answer as an ADR.
 
+## Output voice (caveman)
+
+`.opencode/skills/caveman/` holds the upstream `caveman` skill verbatim
+(Apache-2.0; licence and NOTICE included). It lowers **chat output** tokens:
+terse sentences, answer first, technical payload untouched. Say `/caveman`,
+"caveman mode", "be brief", or "less tokens" to activate; it stays on for the
+session until "stop caveman" or "normal mode".
+
+Precedence: caveman changes chat prose only. Superpowers workflow, pasted
+verification output, code, comments, commits, docs, session logs, questions and
+options stay in full sentences. Security warnings and irreversible actions are
+always full prose. No hook is installed here, so `/caveman status` must append
+`(not tracked by this host)`. Its `/caveman ultra` and `/caveman wenyan` aliases
+need the `ultracave` / `megacave` skills, which are not installed.
+
 ## Design skills
 
 Installed project-locally: `.opencode/skills/` (UI/UX Pro Max family) and
