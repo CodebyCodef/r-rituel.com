@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { cancelBooking } from "@/lib/booking";
-import { createBookingDeps } from "@/lib/server/deps";
+import { resolveBookingDeps } from "@/lib/server/resolve";
 
 /**
  * Cancel from the customer's manage link.
@@ -19,7 +19,7 @@ export async function cancelAppointment(
   if (!id || !token) return "Bağlantı eksik. E-postanızdaki bağlantıyı kullanın.";
 
   try {
-    const result = await cancelBooking(createBookingDeps(), { id, token });
+    const result = await cancelBooking(resolveBookingDeps(), { id, token });
 
     if (!result.ok) {
       switch (result.error.code) {

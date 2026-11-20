@@ -4,7 +4,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { businessConfig, findService } from "@/config/booking";
 import { getBooking } from "@/lib/booking";
-import { createBookingDeps } from "@/lib/server/deps";
+import { isDemoRequest, resolveBookingDeps } from "@/lib/server/resolve";
 import { CancelForm } from "./cancel-form";
 
 export const dynamic = "force-dynamic";
@@ -67,7 +67,7 @@ async function load(id: string, token: string) {
 
   let result;
   try {
-    result = await getBooking(createBookingDeps(), { id, token });
+    result = await getBooking(resolveBookingDeps(), { id, token });
   } catch {
     return (
       <>
@@ -111,6 +111,13 @@ async function load(id: string, token: string) {
   return (
     <>
       {heading}
+      {isDemoRequest() ? (
+        <p className="notice">
+          <strong>Örnek kayıt.</strong>
+          Google bağlantısı kurulmadığı için bu randevu yalnızca bu sunucunun belleğinde;
+          takvime ya da tabloya yazılmadı.
+        </p>
+      ) : null}
       <dl className="summary">
         <div>
           <dt>Seans</dt>

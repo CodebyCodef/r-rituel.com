@@ -1,12 +1,6 @@
-import {
-  failureResponse,
-  messageOf,
-  notConfiguredResponse,
-  readJsonObject,
-  text,
-} from "@/lib/api";
+import { failureResponse, messageOf, notConfiguredResponse, readJsonObject, text } from "@/lib/api";
 import { createBooking } from "@/lib/booking";
-import { createBookingDeps, isGoogleConfigured } from "@/lib/server/deps";
+import { bookingMode, resolveBookingDeps } from "@/lib/server/resolve";
 
 export const dynamic = "force-dynamic";
 
@@ -16,9 +10,13 @@ export const dynamic = "force-dynamic";
  * Body: { serviceId, startsAt, name, email, phone?, topic? }
  * Header: Idempotency-Key — a retried request returns the first booking instead
  * of creating a second event and a second invitation.
+ *
+ * The response carries `demo` for the same reason availability does: in demo mode
+ * the appointment exists only in memory, and the confirmation must say so.
  */
 export async function POST(request: Request): Promise<Response> {
-  if (!isGoogleConfigured()) {
+  const mode = bookingMode();
+  if (mode === "unconfigured") {
     return notConfiguredResponse(
       "Google erişimi yapılandırılmadı. .env.local içindeki GOOGLE_* değerlerini doldurun.",
     );
@@ -30,7 +28,7 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   try {
-    const result = await createBooking(createBookingDeps(), {
+    const result = await createBooking(resolveBookingDeps(), {
       serviceId: text(body.serviceId),
       startsAt: text(body.startsAt),
       name: text(body.name),
@@ -41,7 +39,10 @@ export async function POST(request: Request): Promise<Response> {
     });
 
     if (!result.ok) return failureResponse(result.error);
-    return Response.json(result.value, { status: result.value.created ? 201 : 200 });
+    return Response.json(
+      { ...result.value, demo: mode === "demo" },
+      { status: result.value.created ? 201 : 200 },
+    );
   } catch (error) {
     return failureResponse({ code: "upstream_error", message: messageOf(error) });
   }

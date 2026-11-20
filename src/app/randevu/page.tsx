@@ -8,7 +8,7 @@ import { BookingFlow } from "./booking-flow";
 export const metadata: Metadata = {
   title: "Randevu al",
   description:
-    "Takvimde boş olan saatleri görün, seansı seçin ve randevunuzu onaylayın. Davet e-posta ile gelir.",
+    "Sorununuzu yazın, takvimden uygun saati seçin ve randevunuzu onaylayın. Davet e-posta ile gelir.",
 };
 
 const screen = (height: 1 | 2) => ({ "--h": height }) as CSSProperties;
@@ -34,7 +34,7 @@ export default async function BookingPage({
               Randevu al
             </h1>
             <p className="t-lead">
-              Üç adım: seansı seçin, saati seçin, bilgilerinizi bırakın. Onay daveti aynı gün
+              Sorununuzu birkaç cümleyle yazın, takvimden uygun saati seçin. Onay daveti aynı gün
               e-postanıza gelir.
             </p>
 

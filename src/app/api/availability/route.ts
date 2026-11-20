@@ -1,7 +1,7 @@
 import { businessConfig } from "@/config/booking";
-import { failureResponse, messageOf, notConfiguredResponse, resultResponse } from "@/lib/api";
+import { failureResponse, messageOf, notConfiguredResponse } from "@/lib/api";
 import { getAvailability } from "@/lib/booking";
-import { createBookingDeps, isGoogleConfigured } from "@/lib/server/deps";
+import { bookingMode, resolveBookingDeps } from "@/lib/server/resolve";
 import { calendarDateInZone } from "@/lib/slots";
 
 export const dynamic = "force-dynamic";
@@ -11,9 +11,14 @@ export const dynamic = "force-dynamic";
  *
  * Availability is never cached: it is a live freebusy read, and a stale answer
  * is a double booking.
+ *
+ * The payload carries `demo`. When it is true the calendar was answered from the
+ * in-memory demo (Google is not configured), so the UI must label the slots as an
+ * example instead of promising an appointment.
  */
 export async function GET(request: Request): Promise<Response> {
-  if (!isGoogleConfigured()) {
+  const mode = bookingMode();
+  if (mode === "unconfigured") {
     return notConfiguredResponse(
       "Google erişimi yapılandırılmadı. .env.local içindeki GOOGLE_* değerlerini doldurun.",
     );
@@ -23,12 +28,14 @@ export async function GET(request: Request): Promise<Response> {
   const requestedDays = Number(params.get("days") ?? "21");
 
   try {
-    const result = await getAvailability(createBookingDeps(), {
+    const result = await getAvailability(resolveBookingDeps(), {
       serviceId: params.get("service") ?? businessConfig.services[0]?.id ?? "",
       from: params.get("from") ?? calendarDateInZone(new Date(), businessConfig.timezone),
       days: Number.isFinite(requestedDays) ? requestedDays : 21,
     });
-    return resultResponse(result);
+
+    if (!result.ok) return failureResponse(result.error);
+    return Response.json({ ...result.value, demo: mode === "demo" });
   } catch (error) {
     return failureResponse({ code: "upstream_error", message: messageOf(error) });
   }
