@@ -7,8 +7,7 @@ type Props = {
 };
 
 const SECTIONS = [
-  { href: "/#seanslar", label: "Seanslar" },
-  { href: "/#nasil", label: "Nasıl işler" },
+  { href: "/#randevu", label: "Takvim" },
   { href: "/#iletisim", label: "İletişim" },
 ] as const;
 

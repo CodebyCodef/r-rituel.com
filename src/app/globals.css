@@ -5,6 +5,9 @@
   --p-bg: #e2e2e2;
   --p-surface: #d6d6d6;
   --p-ink: #7d0c14;
+  /* Body copy on the tinted demo notice needs a deeper step of the same hue:
+     --p-ink over that tint measures 6.44:1, this measures above 8:1. */
+  --p-ink-strong: #591014;
   /* Dealt as #7a4a4e; darkened one step to reach the 7:1 the checker wants for
      body text on this ground. Same hue, same role. */
   --p-muted: #5c3236;
@@ -50,117 +53,116 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------------------------------------------------------------- services */
+/* ---------------------------------------------------------------- booking panel
 
-.service-list {
+   One form, one screen: the problem on the left, the live calendar on the right,
+   the contact fields under the problem, one button at the foot. Nothing is
+   numbered, because there is no second step to walk to. */
+
+.panel {
+  display: grid;
+  gap: var(--s-5);
+  align-content: start;
+  padding: var(--s-5);
+  background: var(--surface);
+  border-radius: var(--r-lg);
+}
+
+/* Demo mode is a labelled example, never a quiet stand-in for a real calendar. */
+.panel__demo {
+  margin: 0;
+  padding: var(--s-3) 0;
+  background: color-mix(in oklab, var(--accent) 9%, var(--surface));
+  border-top: 1px solid var(--accent);
+  border-bottom: 1px solid var(--accent);
+  font: 400 var(--t-small) / 1.45 var(--font-text);
+  color: var(--p-ink-strong);
+}
+
+.panel__demo strong {
+  font-weight: 500;
+}
+
+.panel__cols {
+  display: grid;
+  gap: var(--s-5);
+  align-content: start;
+}
+
+.panel__ask,
+.panel__when {
   display: grid;
   gap: var(--s-4);
   align-content: start;
 }
 
-/* Stacked on a tablet, the two services sit side by side: a full-width card on
-   its own ground reads as a band of the section, not a card. */
-@media (min-width: 640px) and (max-width: 1023px) {
-  .service-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-a.service {
-  color: inherit;
-  text-decoration: none;
-  gap: var(--s-3);
-}
-
-.service__meta {
+.panel__label {
+  margin: 0;
   font: 500 var(--t-label) / 1.2 var(--font-text);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
 }
 
-.service h3 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--t-h3);
-  font-weight: var(--display-weight);
-  letter-spacing: -0.02em;
+.field-row {
+  display: grid;
+  gap: var(--s-4);
 }
 
-.service p {
+@media (min-width: 640px) {
+  .field-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.hint {
   margin: 0;
+  font: 400 var(--t-small) / 1.5 var(--font-text);
   color: var(--muted);
 }
 
-.service__cta {
-  margin-top: auto;
-  padding-top: var(--s-2);
-  font: 500 var(--t-small) / 1 var(--font-text);
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 6px;
-  text-decoration-color: color-mix(in oklab, var(--ink) 35%, transparent);
-}
-
-a.service:hover .service__cta {
-  text-decoration-color: currentColor;
-}
-
-/* ---------------------------------------------------------------- steps */
-
-.steps {
-  display: grid;
-  align-content: start;
-  gap: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* one column: the number and the title on the same line, the line under them on
-   the container's left edge (a number column would indent every line off it) */
-.steps li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  row-gap: var(--s-2);
-  align-content: start;
-  padding-block: var(--s-5);
+.panel__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-4);
+  padding-top: var(--s-4);
   border-top: 1px solid var(--line-strong);
 }
 
-.steps li:first-child {
-  border-top: 0;
-  padding-top: 0;
+.panel__foot .hint {
+  font-variant-numeric: tabular-nums;
 }
 
-.steps li:last-child {
-  padding-bottom: 0;
+.panel--done {
+  gap: var(--s-4);
 }
 
-.steps__t {
-  display: flex;
-  align-items: baseline;
-  gap: var(--s-3);
+.panel__done-title {
   margin: 0;
   font: var(--display-weight) var(--t-h3) / 1.2 var(--font-display);
   letter-spacing: -0.02em;
-  color: var(--ink);
 }
 
-.steps__n {
-  font: 500 var(--t-small) / 1 var(--font-text);
-  font-variant-numeric: tabular-nums;
-  color: var(--accent);
+.panel .summary {
+  background: var(--bg);
 }
 
-.steps__d {
-  margin: 0;
-  max-width: 46ch;
-  color: var(--muted);
+.panel .textarea {
+  min-height: 96px;
+}
+
+select.input {
+  padding-right: var(--s-6);
 }
 
 /* ---------------------------------------------------------------- closing */
+
+/* The ground changes here, so the air above the edge (the section's --padb) and
+   below it match instead of reading as two different gaps. */
+footer.closing {
+  padding-top: var(--padb);
+}
 
 .closing {
   background: var(--p-inv-bg);
@@ -246,30 +248,146 @@ a.service:hover .service__cta {
   color: var(--p-inv-muted);
 }
 
-/* ---------------------------------------------------------------- one screen, stacked
+/* ---------------------------------------------------------------- booking rhythm
 
-   The kit's `.fill` lets a photograph take what the screen leaves under the
-   words. That holds while the words are short; on a phone the same device pins
-   the photograph at its 200px floor and lets the words hang out of the section
-   (the phone shots showed the steps over the footer). Stacked, the photograph
-   becomes a band of its own height instead, so the section's content fits the
-   screen it is given. */
+   The form is taller than a short laptop screen. The kit fixes other sections
+   to --h screens; this one keeps two screens as a minimum and grows only if it
+   must, so the day chips and the submit button never land on the footer. The
+   photograph sits on the hero's split line (k=6) and holds its own aspect ratio
+   instead of being stretched over the form. */
+
+#randevu {
+  --h: 2;
+  height: auto;
+  min-height: calc(var(--h) * 100svh);
+}
+
+/* A wide desktop screen has room for the whole form on one of its screens;
+   keeping the two-screen minimum there left an empty half-section before the
+   footer. */
+@media (min-width: 1280px) {
+  #randevu {
+    --h: 1;
+  }
+
+  /* One screen has 708px of usable height. The chips and slots go on a single
+     row each and the gaps tighten so the form and its picture sit inside it. */
+  #randevu .section-head p {
+    display: none;
+  }
+
+  #randevu .section-head {
+    margin-bottom: var(--s-4);
+  }
+
+  #randevu .panel,
+  #randevu .panel__cols,
+  #randevu .panel__ask,
+  #randevu .panel__when {
+    gap: var(--s-2);
+  }
+
+  #randevu .panel .textarea {
+    min-height: 72px;
+  }
+
+  #randevu .panel__foot {
+    padding-top: var(--s-3);
+  }
+
+  #randevu .day-list {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  #randevu .slots {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* A grid item stretches by default, which made the picture inherit the form's
+   height and blow the image up. Its own aspect ratio sets its height. */
+#randevu .grid > .frame--photo {
+  align-self: start;
+  --ratio: 100%;
+}
+
+@media (min-width: 1280px) {
+  #randevu .grid > .frame--photo {
+    --ratio: 90%;
+  }
+}
+
+/* The form is a set of fields on the flat ground, not a card: its first lines
+   start on the container's left edge like every other heading and paragraph. */
+#randevu .panel {
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+}
 
 @media (max-width: 639px) {
-  main > section > .wrap > .grid.fill {
-    flex: 0 0 auto;
+  #randevu {
+    --hm: 2;
   }
 
-  .grid.fill > .frame {
-    flex: 0 0 auto;
-    height: 180px;
-    min-height: 0;
+  #randevu .grid > .frame--photo {
+    --ratio: 105%;
   }
 
-  .grid.fill > .frame > .frame__img {
+  #randevu .panel,
+  #randevu .panel__cols,
+  #randevu .panel__ask,
+  #randevu .panel__when {
+    gap: var(--s-3);
+  }
+
+  #randevu .section-head {
+    margin-bottom: var(--s-5);
+  }
+
+  /* One action width on a phone: the submit button matches the full-width
+     buttons above it instead of floating at half width. */
+  #randevu .panel__foot .btn {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+  }
+
+  /* Footer links are controls, not running text: a thumb needs 44px. */
+  .closing .footer__col a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .closing .footer__legal {
+    display: grid;
+    gap: var(--s-2);
+    justify-content: start;
+  }
+}
+
+/* The kit only maps span-* classes from 1024px up. On a tablet, state the two
+   spans this page uses explicitly so the form/photo pair and the footer's four
+   columns still land on the container's lines. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #iletisim .closing__links .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  #iletisim .closing__links .grid > .span-6 {
+    grid-column: span 2;
+  }
+
+  #iletisim .closing__links .grid > .span-2 {
+    grid-column: span 1;
+  }
+}
+
+/* The footer grid's 48px row gap is too tall for a tablet's single screen. */
+@media (min-width: 640px) and (max-width: 1279px) {
+  .closing .grid {
+    row-gap: var(--s-6);
   }
 }
 
@@ -291,63 +409,10 @@ a.service:hover .service__cta {
   margin: 0;
 }
 
-.flow {
-  display: grid;
-  gap: var(--s-7);
-}
-
-.step-block {
-  display: grid;
-  gap: var(--s-4);
-}
-
-.step-block > h2 {
-  margin: 0;
-  font: var(--display-weight) var(--t-h3) / 1.2 var(--font-display);
-  letter-spacing: -0.02em;
-}
-
-.service-choices {
-  display: grid;
-  gap: var(--s-3);
-}
-
-@media (min-width: 720px) {
-  .service-choices {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.choice {
-  display: grid;
-  gap: var(--s-1);
-  min-height: 44px;
-  padding: var(--s-4);
-  text-align: left;
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid transparent;
-  border-radius: var(--r-md);
-  cursor: pointer;
-  font: 500 var(--t-body) / 1.3 var(--font-text);
-}
-
-.choice span {
-  font: 400 var(--t-small) / 1.4 var(--font-text);
-  color: var(--muted);
-}
-
-.choice[aria-pressed="true"] {
-  border-color: var(--ink);
-  background: var(--bg);
-}
-
 .day-list {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
   gap: var(--s-2);
-  overflow-x: auto;
-  padding-bottom: var(--s-2);
-  scrollbar-width: thin;
 }
 
 .day {
@@ -376,12 +441,12 @@ a.service:hover .service__cta {
 }
 
 .day[aria-pressed="true"] small {
-  color: color-mix(in oklab, var(--bg) 80%, var(--ink));
+  color: var(--bg);
 }
 
 .slots {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
   gap: var(--s-2);
 }
 
@@ -401,20 +466,6 @@ a.service:hover .service__cta {
   background: var(--action);
   border-color: var(--action);
   color: var(--action-ink);
-}
-
-.form-grid {
-  display: grid;
-  gap: var(--s-4);
-}
-
-@media (min-width: 760px) {
-  .form-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .form-grid .wide {
-    grid-column: 1 / -1;
-  }
 }
 
 .input-group {
@@ -448,7 +499,6 @@ a.service:hover .service__cta {
 
 .input:focus-visible,
 .textarea:focus-visible,
-.choice:focus-visible,
 .day:focus-visible,
 .slot:focus-visible {
   outline: 2px solid var(--ink);

@@ -45,6 +45,21 @@
    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "page": "https://commons.wikimedia.org/wiki/File:Journaling_over_coffee_(Unsplash).jpg",
    "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f114288455.jpg",
+   "files": [
+    "photo-f114288455-500.jpg",
+    "photo-f114288455-960.jpg",
+    "photo-f114288455.jpg"
+   ],
+   "id": "f114288455",
+   "alt": "Carl Sandburg's Correspondence Office",
+   "by": "NPS Photo",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Carl_Sandburg%27s_Correspondence_Office_(534e4d1b-041b-414c-947c-8479a7975bb8).jpg",
+   "source": "Wikimedia Commons"
   }
  ]
 }

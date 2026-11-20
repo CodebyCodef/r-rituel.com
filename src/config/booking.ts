@@ -10,8 +10,10 @@ import type { Service, TimeWindow } from "@/lib/slots";
 export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6; // 0 = Sunday
 
 export type ConfigService = Service & {
-  /** One sentence, shown on the landing page and the booking form. */
+  /** One sentence, shown on the booking form and on a phone. */
   description?: string;
+  /** A single short line for the compact desktop service grid. */
+  teaser?: string;
 };
 
 export type BusinessConfig = {
@@ -35,6 +37,7 @@ export const businessConfig: BusinessConfig = {
     {
       id: "intro-30",
       name: "İlk görüşme",
+      teaser: "Tanışma ve odağı belirleme.",
       description: "Tanışma ve ihtiyacı netleştirme. Nereye odaklanacağımızı birlikte belirleriz. 30 dakika.",
       durationMinutes: 30,
       bufferAfterMinutes: 10,
@@ -42,6 +45,7 @@ export const businessConfig: BusinessConfig = {
     {
       id: "psikoloji-60",
       name: "Psikoloji",
+      teaser: "Düşünce ve duygular üzerine çalışma.",
       description: "Zihinsel denge, duygusal farkındalık ve davranış örüntüleri üzerine birebir görüşme.",
       durationMinutes: 60,
       bufferAfterMinutes: 15,
@@ -49,6 +53,7 @@ export const businessConfig: BusinessConfig = {
     {
       id: "yazilim-60",
       name: "Yazılım",
+      teaser: "Kod, mimari ve kariyer.",
       description: "Kod, mimari, kariyer ya da öğrenme yolu. Teknik veya kavramsal — ikisi de olur.",
       durationMinutes: 60,
       bufferAfterMinutes: 15,
@@ -56,6 +61,7 @@ export const businessConfig: BusinessConfig = {
     {
       id: "spor-45",
       name: "Spor",
+      teaser: "Hareket, antrenman, motivasyon.",
       description: "Hareket alışkanlığı, antrenman planı veya motivasyon. Başlangıç veya devam.",
       durationMinutes: 45,
       bufferAfterMinutes: 15,
@@ -63,6 +69,7 @@ export const businessConfig: BusinessConfig = {
     {
       id: "gunluk-yasam-60",
       name: "Günlük yaşam",
+      teaser: "Zaman, alışkanlık, rutin.",
       description: "Zaman yönetimi, önceliklendirme, alışkanlıklar ve günlük rutinin tasarımı.",
       durationMinutes: 60,
       bufferAfterMinutes: 15,
@@ -70,6 +77,7 @@ export const businessConfig: BusinessConfig = {
     {
       id: "proje-fikirleri-60",
       name: "Proje fikirleri",
+      teaser: "Fikri netleştirmek, ilk adımı çıkarmak.",
       description: "Aklındaki fikri netleştirmek, kapsamı daraltmak ve ilk adımları çıkarmak için.",
       durationMinutes: 60,
       bufferAfterMinutes: 15,

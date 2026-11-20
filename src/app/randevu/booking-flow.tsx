@@ -8,10 +8,13 @@ type Slot = { start: string; end: string };
 type Day = { date: string; slots: Slot[] };
 type FieldIssue = "required" | "invalid" | "too_short" | "too_long";
 
+type AvailabilityBody = { days: Day[]; demo?: boolean };
+
 type Booked = {
   booking: { startsAt: string; endsAt: string; status: string };
   manageUrl: string;
   created: boolean;
+  demo?: boolean;
 };
 
 type Props = {
@@ -27,7 +30,7 @@ const ERROR_COPY: Record<string, string> = {
   not_configured:
     "Randevu sistemi henüz bağlı değil. Yönetici Google erişimini eklemeli; bu bir kurulum eksiği.",
   upstream_error: "Takvime şu anda ulaşılamıyor. Biraz sonra tekrar deneyin.",
-  unknown_service: "Bu seans bulunamadı. Başka bir seans seçin.",
+  unknown_service: "Bu görüşme bulunamadı. Listeden başka bir tür seçin.",
   slot_not_available: "O saat az önce doldu. Listeden başka bir saat seçin.",
   slot_in_past: "O saat geçmişte kaldı. Yeni bir saat seçin.",
 };
@@ -35,9 +38,12 @@ const ERROR_COPY: Record<string, string> = {
 const FIELD_COPY: Record<FieldIssue, string> = {
   required: "Bu alan gerekli.",
   invalid: "Geçerli bir değer girin.",
-  too_short: "Çok kısa.",
+  too_short: "Biraz daha yazın.",
   too_long: "Çok uzun.",
 };
+
+/** A problem described in two words cannot be prepared for; ten characters can. */
+const MIN_PROBLEM_LENGTH = 10;
 
 function describeError(body: unknown): string {
   const code =
@@ -58,6 +64,7 @@ export function BookingFlow({
   const [availability, setAvailability] = useState<Day[] | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [demo, setDemo] = useState(false);
   const [activeDate, setActiveDate] = useState<string | null>(null);
   const [slot, setSlot] = useState<Slot | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -103,10 +110,11 @@ export function BookingFlow({
       .then(async (response) => {
         const body: unknown = await response.json().catch(() => null);
         if (!response.ok) throw new Error(describeError(body));
-        return body as { days: Day[] };
+        return body as AvailabilityBody;
       })
       .then((body) => {
         setAvailability(body.days);
+        setDemo(body.demo === true);
         setActiveDate(body.days[0]?.date ?? null);
       })
       .catch((cause: unknown) => {
@@ -125,9 +133,22 @@ export function BookingFlow({
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!slot) return;
 
     const data = new FormData(event.currentTarget);
+    const problem = String(data.get("topic") ?? "").trim();
+
+    if (problem.length < MIN_PROBLEM_LENGTH) {
+      setFields({ topic: problem.length === 0 ? "required" : "too_short" });
+      setError(null);
+      return;
+    }
+
+    if (!slot) {
+      setFields({});
+      setError("Önce listeden bir saat seçin.");
+      return;
+    }
+
     setSubmitting(true);
     setError(null);
     setFields({});
@@ -145,7 +166,7 @@ export function BookingFlow({
           name: data.get("name"),
           email: data.get("email"),
           phone: data.get("phone"),
-          topic: data.get("topic"),
+          topic: problem,
         }),
       });
 
@@ -175,12 +196,16 @@ export function BookingFlow({
   }
 
   if (booked) {
+    const isDemo = booked.demo === true;
+
     return (
-      <div className="step-block">
-        <h2>Randevunuz alındı.</h2>
+      <div className="panel panel--done" aria-live="polite">
+        <p className="panel__label">{isDemo ? "Örnek kayıt" : "Onaylandı"}</p>
+        <h3 className="panel__done-title">Randevunuz alındı.</h3>
+
         <dl className="summary">
           <div>
-            <dt>Seans</dt>
+            <dt>Görüşme</dt>
             <dd>{service?.name ?? serviceId}</dd>
           </div>
           <div>
@@ -188,14 +213,24 @@ export function BookingFlow({
             <dd>{fullLabel.format(new Date(booked.booking.startsAt))}</dd>
           </div>
           <div>
-            <dt>Durum</dt>
-            <dd>Onaylandı</dd>
+            <dt>Süre</dt>
+            <dd>{service?.durationMinutes} dakika</dd>
           </div>
         </dl>
-        <p className="notice">
-          <strong>Davet e-postanızda.</strong>
-          Randevu takvime işlendi; aynı e-postadaki bağlantıdan iptal edebilirsiniz.
-        </p>
+
+        {isDemo ? (
+          <p className="notice">
+            <strong>Bu bir örnek kayıttır.</strong>
+            Google bağlantısı henüz kurulmadığı için saat gerçek takvime yazılmadı ve e-posta
+            gönderilmedi. Bağlantı kurulduğunda aynı form gerçek randevu oluşturur.
+          </p>
+        ) : (
+          <p className="notice">
+            <strong>Davet e-postanızda.</strong>
+            Randevu takvime işlendi; aynı e-postadaki bağlantıdan iptal edebilirsiniz.
+          </p>
+        )}
+
         <div className="btn-row">
           <Link className="btn btn--secondary" href={booked.manageUrl}>
             Randevuyu görüntüle
@@ -209,152 +244,180 @@ export function BookingFlow({
   }
 
   return (
-    <div className="flow">
-      <div className="step-block">
-        <h2>1. Seans</h2>
-        <div className="service-choices">
-          {services.map((candidate) => (
-            <button
-              key={candidate.id}
-              type="button"
-              className="choice"
-              aria-pressed={candidate.id === serviceId}
-              onClick={() => setServiceId(candidate.id)}
-            >
-              {candidate.name}
-              <span>{candidate.durationMinutes} dakika</span>
-            </button>
-          ))}
-        </div>
-      </div>
+    <form
+      className="panel"
+      action="/api/bookings"
+      method="post"
+      onSubmit={handleSubmit}
+      noValidate
+      aria-label="Randevu formu"
+    >
+      {demo ? (
+        <p className="panel__demo" role="status">
+          <strong>Örnek takvim.</strong> Google bağlantısı henüz yok; saatler örnektir ve seçtiğiniz
+          randevu kaydedilmez.
+        </p>
+      ) : null}
 
-      <div className="step-block">
-        <h2>2. Gün ve saat</h2>
-
-        {loading ? <p className="notice">Takvim okunuyor…</p> : null}
-        {loadError ? <p className="notice">{loadError}</p> : null}
-
-        {!loading && !loadError && (availability?.length ?? 0) === 0 ? (
-          <p className="notice">
-            Önümüzdeki {horizonDays} gün içinde boş saat görünmüyor. Daha sonra tekrar bakın.
-          </p>
-        ) : null}
-
-        {availability && availability.length > 0 ? (
-          <div className="day-list" role="group" aria-label="Gün seçin">
-            {availability.map((day) => (
-              <button
-                key={day.date}
-                type="button"
-                className="day"
-                aria-pressed={day.date === activeDate}
-                onClick={() => {
-                  setActiveDate(day.date);
-                  setSlot(null);
-                }}
-              >
-                {dayLabel.format(new Date(`${day.date}T12:00:00Z`))}
-                <small>{shortDayLabel.format(new Date(`${day.date}T12:00:00Z`))}</small>
-              </button>
-            ))}
-          </div>
-        ) : null}
-
-        {slots.length > 0 ? (
-          <div className="slots" role="group" aria-label="Saat seçin">
-            {slots.map((candidate) => (
-              <button
-                key={candidate.start}
-                type="button"
-                className="slot"
-                aria-pressed={candidate.start === slot?.start}
-                onClick={() => setSlot(candidate)}
-              >
-                {timeLabel.format(new Date(candidate.start))}
-              </button>
-            ))}
-          </div>
-        ) : null}
-      </div>
-
-      <form className="step-block" onSubmit={handleSubmit} noValidate>
-        <h2>3. Bilgileriniz</h2>
-
-        {error ? (
-          <p className="notice" role="alert">
-            {error}
-          </p>
-        ) : null}
-
-        <div className="form-grid">
+      <div className="panel__cols">
+        <div className="panel__ask">
           <div className="input-group">
-            <label htmlFor="name">Ad soyad</label>
-            <input
-              id="name"
-              name="name"
-              className="input"
-              autoComplete="name"
-              required
-              aria-describedby={fields.name ? "name-error" : undefined}
-            />
-            {fields.name ? (
-              <p className="input-error" id="name-error">
-                {FIELD_COPY[fields.name]}
-              </p>
-            ) : null}
-          </div>
-
-          <div className="input-group">
-            <label htmlFor="email">E-posta</label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              className="input"
-              autoComplete="email"
-              required
-              aria-describedby={fields.email ? "email-error" : undefined}
-            />
-            {fields.email ? (
-              <p className="input-error" id="email-error">
-                {FIELD_COPY[fields.email]}
-              </p>
-            ) : null}
-          </div>
-
-          <div className="input-group">
-            <label htmlFor="phone">Telefon (isteğe bağlı)</label>
-            <input id="phone" name="phone" className="input" autoComplete="tel" />
-          </div>
-
-          <div className="input-group wide">
-            <label htmlFor="topic">Görüşmek istediğiniz konu (isteğe bağlı)</label>
+            <label htmlFor="topic">Ne üzerine görüşmek istiyorsunuz?</label>
             <textarea
               id="topic"
               name="topic"
               className="textarea"
-              rows={3}
-              aria-describedby={fields.topic ? "topic-error" : undefined}
+              rows={5}
+              maxLength={1000}
+              placeholder="Takıldığınız noktayı birkaç cümleyle yazın: ne oluyor, neyi çözmek istiyorsunuz?"
+              aria-describedby={fields.topic ? "topic-hint topic-error" : "topic-hint"}
+              aria-invalid={fields.topic ? true : undefined}
             />
             {fields.topic ? (
               <p className="input-error" id="topic-error">
                 {FIELD_COPY[fields.topic]}
               </p>
-            ) : null}
+            ) : (
+              <p className="hint" id="topic-hint">
+                Birkaç cümle yeterli. Görüşme buna göre hazırlanır.
+              </p>
+            )}
+          </div>
+
+          <div className="field-row">
+            <div className="input-group">
+              <label htmlFor="service">Görüşme türü</label>
+              <select
+                id="service"
+                name="service"
+                className="input"
+                value={serviceId}
+                onChange={(event) => setServiceId(event.target.value)}
+              >
+                {services.map((candidate) => (
+                  <option key={candidate.id} value={candidate.id}>
+                    {candidate.name} · {candidate.durationMinutes} dk
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="input-group">
+              <label htmlFor="phone">Telefon (isteğe bağlı)</label>
+              <input id="phone" name="phone" type="tel" className="input" autoComplete="tel" />
+            </div>
+          </div>
+
+          <div className="field-row">
+            <div className="input-group">
+              <label htmlFor="name">Ad soyad</label>
+              <input
+                id="name"
+                name="name"
+                className="input"
+                autoComplete="name"
+                required
+                aria-invalid={fields.name ? true : undefined}
+                aria-describedby={fields.name ? "name-error" : undefined}
+              />
+              {fields.name ? (
+                <p className="input-error" id="name-error">
+                  {FIELD_COPY[fields.name]}
+                </p>
+              ) : null}
+            </div>
+
+            <div className="input-group">
+              <label htmlFor="email">E-posta</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                className="input"
+                autoComplete="email"
+                required
+                aria-invalid={fields.email ? true : undefined}
+                aria-describedby={fields.email ? "email-error" : undefined}
+              />
+              {fields.email ? (
+                <p className="input-error" id="email-error">
+                  {FIELD_COPY[fields.email]}
+                </p>
+              ) : null}
+            </div>
           </div>
         </div>
 
-        <div className="btn-row">
-          <button className="btn btn--primary" type="submit" disabled={!slot || submitting}>
-            {submitting ? "Gönderiliyor…" : slot ? "Randevuyu onayla" : "Önce bir saat seçin"}
-          </button>
-          {slot ? (
-            <span className="t-small">
-              {fullLabel.format(new Date(slot.start))} · {service?.durationMinutes} dk
-            </span>
+        <div className="panel__when">
+          <p className="panel__label">Uygun saatler</p>
+
+          {loading ? <p className="hint">Takvim okunuyor…</p> : null}
+          {loadError ? (
+            <p className="notice" role="alert">
+              {loadError}
+            </p>
+          ) : null}
+
+          {!loading && !loadError && (availability?.length ?? 0) === 0 ? (
+            <p className="notice">
+              Önümüzdeki {horizonDays} gün içinde boş saat görünmüyor. Daha sonra tekrar bakın.
+            </p>
+          ) : null}
+
+          {availability && availability.length > 0 ? (
+            <div className="day-list" role="group" aria-label="Gün seçin">
+              {availability.map((day) => (
+                <button
+                  key={day.date}
+                  type="button"
+                  className="day"
+                  aria-pressed={day.date === activeDate}
+                  onClick={() => {
+                    setActiveDate(day.date);
+                    setSlot(null);
+                  }}
+                >
+                  {dayLabel.format(new Date(`${day.date}T12:00:00Z`))}
+                  <small>{shortDayLabel.format(new Date(`${day.date}T12:00:00Z`))}</small>
+                </button>
+              ))}
+            </div>
+          ) : null}
+
+          {slots.length > 0 ? (
+            <div className="slots" role="group" aria-label="Saat seçin">
+              {slots.map((candidate) => (
+                <button
+                  key={candidate.start}
+                  type="button"
+                  className="slot"
+                  aria-pressed={candidate.start === slot?.start}
+                  onClick={() => setSlot(candidate)}
+                >
+                  {timeLabel.format(new Date(candidate.start))}
+                </button>
+              ))}
+            </div>
           ) : null}
         </div>
-      </form>
-    </div>
+      </div>
+
+      {error ? (
+        <p className="notice" role="alert">
+          {error}
+        </p>
+      ) : null}
+
+      <div className="panel__foot">
+        <button className="btn btn--primary" type="submit" disabled={submitting}>
+          {submitting ? "Gönderiliyor…" : "Randevuyu al"}
+        </button>
+        <p className="hint" aria-live="polite">
+          {slot
+            ? `${fullLabel.format(new Date(slot.start))} · ${service?.durationMinutes} dk`
+            : "Önce listeden bir saat seçin."}
+        </p>
+      </div>
+    </form>
   );
 }

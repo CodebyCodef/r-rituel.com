@@ -18,8 +18,19 @@ export const metadata: Metadata = {
     siteName: "R-Rituel",
     title: "R-Rituel — randevuyla birebir danışmanlık",
     description: "Tek kişilik danışmanlık görüşmeleri, randevuyla.",
+    images: [
+      {
+        url: "/assets/img/photo-f194674124.jpg",
+        width: 1280,
+        height: 853,
+        alt: "Çalışma masasında açık bir defter, kalem ve gözlük",
+      },
+    ],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/assets/img/photo-f194674124.jpg"],
+  },
   icons: { icon: "/brand/logo-original.svg" },
 };
 
