@@ -2,6 +2,7 @@ import { businessConfig } from "@/config/booking";
 import type { BookingDeps } from "@/lib/booking";
 import { eachDate, parseCalendarDate, weekdayOf } from "@/lib/calendar-date";
 import { createBookingId, createCancelToken } from "@/lib/ids";
+import { resolveSiteUrl } from "@/lib/site-url";
 import { calendarDateInZone, zonedWallTimeToInstant, type Interval } from "@/lib/slots";
 import { createFakeCalendar, createFakeLedger } from "@/lib/testing/fakes";
 
@@ -48,7 +49,7 @@ export function createDemoBookingDeps(): BookingDeps {
     now: () => new Date(),
     newId: createBookingId,
     newToken: createCancelToken,
-    siteUrl: process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000",
+    siteUrl: resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   };
 }
 

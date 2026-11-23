@@ -4,6 +4,7 @@ import { createGoogleCalendar } from "@/lib/google/calendar";
 import { createSheetsLedger } from "@/lib/google/sheets";
 import { createAccessTokenProvider } from "@/lib/google/token";
 import { createBookingId, createCancelToken } from "@/lib/ids";
+import { resolveSiteUrl } from "@/lib/site-url";
 import { alertOnGoogleError } from "./alerting";
 
 /**
@@ -43,7 +44,7 @@ export function createBookingDeps(overrides: Partial<BookingDeps> = {}): Booking
     now: () => new Date(),
     newId: createBookingId,
     newToken: createCancelToken,
-    siteUrl: process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000",
+    siteUrl: resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
     onUpstreamError: (error) => alertOnGoogleError("booking", error),
     ...overrides,
   };
