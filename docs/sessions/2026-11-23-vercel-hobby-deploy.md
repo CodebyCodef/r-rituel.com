@@ -66,28 +66,56 @@ $ npm run build
  ✓ Generating static pages (5/5)
 ```
 
+## Deployed
+
+- Live on `https://www.rrituel.com`; apex `rrituel.com` answers 301 to www.
+  The first deployment URL stayed behind Vercel Authentication.
+- `GET /api/availability` → 502, `The OAuth client was not found.` The Google
+  project behind the stored credentials is gone. Booking stays down until the
+  new Google project exists.
+- `GET /api/cron/reconcile` without a token → 401, as designed. With the token
+  from `.env.local` → 401 as well, so the Vercel `CRON_SECRET` differs from the
+  local one. Align them before claiming cron is verified.
+- Design gate on the live URL: **7 FAIL / 21 WARN**. `container-edges` is the
+  502 notice inside the booking panel; `section-gaps` is 179px against a 450px
+  median at 1024 and 820. Re-run after credentials before calling them layout
+  bugs.
+- Canonical mismatch: `SITE_URL=https://rrituel.com`, but the site serves on
+  `www`. Either make the apex primary in Vercel or set `SITE_URL` to the www
+  origin.
+- `NEXT_PUBLIC_SITE_URL` renamed to `SITE_URL` (commit `61866d6`); no client
+  component read it, so the prefix only inlined a public domain.
+
+## Next feature — shift import (brainstorm open, nothing approved)
+
+- Owner wants: upload a shift CSV, derive free hours outside work, cap two
+  appointments per day, and a dashboard to view and change appointments.
+- Stack call: TypeScript stays. No .NET, Python or PHP service for one parser.
+- Cheaper path raised: an ICS or shared-calendar subscription would let the
+  existing `freebusy` call cover work hours with no parser at all. Owner to
+  check whether the shift system offers one.
+- Still unknown: CSV columns and date/time format, dated shifts versus a fixed
+  weekly pattern, and how often a new file arrives.
+
 ## Open questions / risks
 
 - Hobby terms are non-commercial, personal use. A paid appointment business is
   outside them; decide Pro before real customers. Owner.
-- `SITE_URL` is still `http://localhost:3000`. Set it to the real
-  origin in Vercel or the manage link in the calendar invitation is wrong.
 - OAuth consent screen in testing mode expires refresh tokens after 7 days.
   Publish it before launch. ADR-0003 follow-up still open.
-- Owner intends to move the project to a new Google Cloud project, which means
-  new client ID, secret and refresh token, and a new Sheet.
+- Owner is moving to a new Google Cloud project: new client ID, secret, refresh
+  token, and a new Sheet.
+- Vercel `CRON_SECRET` and `.env.local` `CRON_SECRET` disagree.
 
 ## Next actions
 
-1. Owner: import `CodebyCodef/r-rituel.com` in the Vercel dashboard, framework
-   preset Next.js, root directory `./`.
-2. Owner: add the production env vars from `.env.example`, including
-   `CRON_SECRET` copied from `.env.local` (64 hex chars).
-3. Owner: set `SITE_URL` to the deployed origin, then redeploy.
-4. After the Google account swap: update the five `GOOGLE_*` variables, redeploy,
-   and verify one real booking plus one `GET /api/cron/reconcile` with the bearer
-   token.
-5. Then run `brainstorming` for the next feature.
+1. Owner: create the Google Cloud project, OAuth client, refresh token and
+   Sheet; replace the five `GOOGLE_*` variables in Vercel; redeploy.
+2. Owner: copy `CRON_SECRET` from `.env.local` into Vercel, then redeploy.
+3. Owner: choose the canonical host (apex or www) and align `SITE_URL`.
+4. Resume: send the shift CSV header plus two rows, or say whether an ICS link
+   exists. Then finish the brainstorm, write the design, and plan.
+5. After credentials: re-run the availability probe and the design gate.
 
 ## Handy commands
 
