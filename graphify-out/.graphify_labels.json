@@ -50,7 +50,6 @@
   "64": "TestWebStackFreshness",
   "65": "pick.js",
   "66": "run",
-  "67": "logo/generate.py",
   "68": "design-tokens-starter.json",
   "69": ".test_node_check_parses_generated_config",
   "70": "TestDomainDetection",

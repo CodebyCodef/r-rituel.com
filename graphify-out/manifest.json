@@ -2392,9 +2392,9 @@
     "semantic_hash": ""
   },
   "docs/adr/README.md": {
-    "mtime": 1794902896.366276,
-    "seen": 1795094630.9050436,
-    "ast_hash": "722fa3a84b656a30e54c8abedc3dd4d5",
+    "mtime": 1795459289.1410968,
+    "seen": 1795459440.3267643,
+    "ast_hash": "4e873090a1b9ea26437bdd5b0b46df3d",
     "semantic_hash": ""
   },
   "docs/sessions/2026-11-17-bootstrap.md": {
@@ -2410,9 +2410,9 @@
     "semantic_hash": ""
   },
   "docs/sessions/INDEX.md": {
-    "mtime": 1795203229.119719,
-    "seen": 1795206321.063551,
-    "ast_hash": "7bef5fae6dc8bb0caf4e48661852dd41",
+    "mtime": 1795459411.4095702,
+    "seen": 1795459440.3268044,
+    "ast_hash": "936bcee005626cdb18f951f1d2b3e255",
     "semantic_hash": ""
   },
   "docs/sessions/_template.md": {
@@ -2536,9 +2536,9 @@
     "semantic_hash": ""
   },
   "src/app/api/cron/reconcile/route.ts": {
-    "mtime": 1795201173.5582948,
-    "seen": 1795201278.821317,
-    "ast_hash": "46ce286fb8cd7f0ec0cc06dce80594d8",
+    "mtime": 1795459263.4175012,
+    "seen": 1795459440.325792,
+    "ast_hash": "7ee9e0c268dfa09d2d78e2b96636426d",
     "semantic_hash": ""
   },
   "src/lib/reconcile.test.ts": {
@@ -2578,9 +2578,9 @@
     "semantic_hash": ""
   },
   "vercel.json": {
-    "mtime": 1795201177.4870749,
-    "seen": 1795201278.8213842,
-    "ast_hash": "0354a0488ca61d8ca6fc8045e91e2929",
+    "mtime": 1795459263.3820655,
+    "seen": 1795459440.3259206,
+    "ast_hash": "0529b2fa15febef47d12455a0f8ead7c",
     "semantic_hash": ""
   },
   ".opencode/skills/caveman/SKILL.md": {
@@ -2614,15 +2614,33 @@
     "semantic_hash": ""
   },
   "docs/sessions/2026-11-20-google-integration.md": {
-    "mtime": 1795203218.4314775,
-    "seen": 1795206321.063531,
-    "ast_hash": "e249190cd199a07a88f3e93cbb4766cf",
+    "mtime": 1795206336.8192682,
+    "seen": 1795459440.3267887,
+    "ast_hash": "f5607990d4b9ab276962531e4319b097",
     "semantic_hash": ""
   },
   "docs/specs/2026-11-20-cancel-delete-row.md": {
     "mtime": 1795206101.215324,
     "seen": 1795206321.0635602,
     "ast_hash": "7670b1bd049e72b1c18b52e1d143d779",
+    "semantic_hash": ""
+  },
+  "src/vercel-config.test.ts": {
+    "mtime": 1795459372.25182,
+    "seen": 1795459440.3259122,
+    "ast_hash": "4abe1f7c42a0516c413c087c5a7fcf60",
+    "semantic_hash": ""
+  },
+  "docs/adr/0004-deployment-vercel-hobby.md": {
+    "mtime": 1795459289.1186998,
+    "seen": 1795459440.3267603,
+    "ast_hash": "020b418734308ec64c617efe89df8bf8",
+    "semantic_hash": ""
+  },
+  "docs/sessions/2026-11-23-vercel-hobby-deploy.md": {
+    "mtime": 1795459415.6449583,
+    "seen": 1795459440.3268013,
+    "ast_hash": "d6521136490b5950a9c2a4dfeb4b40ad",
     "semantic_hash": ""
   },
   "package-lock.json": {
