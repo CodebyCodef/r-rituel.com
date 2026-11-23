@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { resolveSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
-const siteUrl = resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
+const siteUrl = resolveSiteUrl(process.env.SITE_URL);
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

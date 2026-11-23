@@ -3,7 +3,7 @@ const FALLBACK_SITE_URL = "http://localhost:3000";
 /**
  * Absolute origin for metadata and for links handed to Google.
  *
- * `NEXT_PUBLIC_SITE_URL` is typed by a human in a hosting dashboard, so it can
+ * `SITE_URL` is typed by a human in a hosting dashboard, so it can
  * arrive without a scheme: `rrituel.com`. `new URL("rrituel.com")` throws
  * `ERR_INVALID_URL`, and because the layout builds `metadataBase` at module
  * scope, that turned a one-character typo into a failed deployment. Accept a

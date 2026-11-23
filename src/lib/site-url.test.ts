@@ -7,7 +7,7 @@ describe("resolveSiteUrl", () => {
   });
 
   it("adds https when the scheme is missing", () => {
-    // A bare host in NEXT_PUBLIC_SITE_URL broke the Vercel build:
+    // A bare host in SITE_URL broke the Vercel build:
     // `new URL("rrituel.com")` throws ERR_INVALID_URL while collecting pages.
     expect(resolveSiteUrl("rrituel.com")).toBe("https://rrituel.com");
   });

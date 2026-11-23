@@ -28,7 +28,7 @@ cron cadence change.
   15-minute cadence in ADR-0003.
 - `docs/adr/README.md` — table caught up with 0002 accepted, 0003 and 0004.
 - `src/lib/site-url.ts`, `src/lib/site-url.test.ts` — new. Normalises
-  `NEXT_PUBLIC_SITE_URL`: adds `https://` to a bare host, drops paths, falls
+  `SITE_URL`: adds `https://` to a bare host, drops paths, falls
   back to localhost, never throws.
 - `src/app/layout.tsx`, `src/lib/server/deps.ts`, `src/lib/server/demo.ts` —
   use `resolveSiteUrl` instead of reading the env value directly.
@@ -38,7 +38,7 @@ cron cadence change.
 Vercel build exited 1 while the same commit built locally. Root cause: the
 dashboard value was `rrituel.com`, so `new URL()` in `layout.tsx` threw
 `ERR_INVALID_URL` during page-data collection. Reproduced locally with
-`NEXT_PUBLIC_SITE_URL=rrituel.com npm run build` (exit 1, `input: 'rrituel.com'`).
+`SITE_URL=rrituel.com npm run build` (exit 1, `input: 'rrituel.com'`).
 After the `resolveSiteUrl` change the same command builds clean.
 
 ## Decisions
@@ -70,7 +70,7 @@ $ npm run build
 
 - Hobby terms are non-commercial, personal use. A paid appointment business is
   outside them; decide Pro before real customers. Owner.
-- `NEXT_PUBLIC_SITE_URL` is still `http://localhost:3000`. Set it to the real
+- `SITE_URL` is still `http://localhost:3000`. Set it to the real
   origin in Vercel or the manage link in the calendar invitation is wrong.
 - OAuth consent screen in testing mode expires refresh tokens after 7 days.
   Publish it before launch. ADR-0003 follow-up still open.
@@ -83,7 +83,7 @@ $ npm run build
    preset Next.js, root directory `./`.
 2. Owner: add the production env vars from `.env.example`, including
    `CRON_SECRET` copied from `.env.local` (64 hex chars).
-3. Owner: set `NEXT_PUBLIC_SITE_URL` to the deployed origin, then redeploy.
+3. Owner: set `SITE_URL` to the deployed origin, then redeploy.
 4. After the Google account swap: update the five `GOOGLE_*` variables, redeploy,
    and verify one real booking plus one `GET /api/cron/reconcile` with the bearer
    token.

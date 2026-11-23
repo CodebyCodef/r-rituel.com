@@ -712,9 +712,9 @@
     "semantic_hash": ""
   },
   "src/app/layout.tsx": {
-    "mtime": 1795460341.2093616,
-    "seen": 1795460464.5772116,
-    "ast_hash": "c4a31517f5167194749ca123cb364de8",
+    "mtime": 1795460645.9639487,
+    "seen": 1795460741.9339952,
+    "ast_hash": "84eecdab51fe5bf6dca4fbf70abdd4f9",
     "semantic_hash": ""
   },
   "src/app/page.tsx": {
@@ -838,9 +838,9 @@
     "semantic_hash": "e581c3d4bd8d9349a5b92d27b62f49c6"
   },
   "src/lib/server/deps.ts": {
-    "mtime": 1795460355.0684993,
-    "seen": 1795460464.5772953,
-    "ast_hash": "57a485ee40205ab8830ab6aeb3c43361",
+    "mtime": 1795460645.9639487,
+    "seen": 1795460741.9340827,
+    "ast_hash": "a9802150baeb6940f2ae4d3e42f1ca48",
     "semantic_hash": ""
   },
   "src/lib/slots.test.ts": {
@@ -2512,9 +2512,9 @@
     "semantic_hash": ""
   },
   "src/lib/server/demo.ts": {
-    "mtime": 1795460355.0684993,
-    "seen": 1795460464.5772917,
-    "ast_hash": "ebdc070343d5db6ee03cab6f8890d766",
+    "mtime": 1795460645.9639487,
+    "seen": 1795460741.9340794,
+    "ast_hash": "ddb0cc448305d02251c77fa4ebfcb376",
     "semantic_hash": ""
   },
   "src/lib/server/resolve.test.ts": {
@@ -2632,27 +2632,27 @@
     "semantic_hash": ""
   },
   "docs/adr/0004-deployment-vercel-hobby.md": {
-    "mtime": 1795459289.1186998,
-    "seen": 1795459440.3267603,
-    "ast_hash": "020b418734308ec64c617efe89df8bf8",
+    "mtime": 1795460653.1622844,
+    "seen": 1795460741.9348884,
+    "ast_hash": "407ff245393a82cab09b42b5186e4ac3",
     "semantic_hash": ""
   },
   "docs/sessions/2026-11-23-vercel-hobby-deploy.md": {
-    "mtime": 1795460434.1779954,
-    "seen": 1795460464.5780668,
-    "ast_hash": "1dc360c884f5f27716d3f48944425b39",
+    "mtime": 1795460653.7897942,
+    "seen": 1795460741.9349158,
+    "ast_hash": "e58ab3d719a2a6f5765356cc5df8f49b",
     "semantic_hash": ""
   },
   "src/lib/site-url.test.ts": {
-    "mtime": 1795460323.203689,
-    "seen": 1795460464.5773056,
-    "ast_hash": "e7a30827cb1a1b20dd49669d57811835",
+    "mtime": 1795460645.9639487,
+    "seen": 1795460741.934092,
+    "ast_hash": "b8a7a4a44f1029be1de2a15cdd529172",
     "semantic_hash": ""
   },
   "src/lib/site-url.ts": {
-    "mtime": 1795460341.2052352,
-    "seen": 1795460464.5773098,
-    "ast_hash": "7c972b79237397b71736a4be967ae10e",
+    "mtime": 1795460645.9639487,
+    "seen": 1795460741.9340956,
+    "ast_hash": "b7483b15ec2b3ed9105b16733ec237aa",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -49,7 +49,7 @@ export function createDemoBookingDeps(): BookingDeps {
     now: () => new Date(),
     newId: createBookingId,
     newToken: createCancelToken,
-    siteUrl: resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
+    siteUrl: resolveSiteUrl(process.env.SITE_URL),
   };
 }
 

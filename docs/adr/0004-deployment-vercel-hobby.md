@@ -36,7 +36,7 @@ Supporting choices:
 - `CRON_SECRET` must be set in the production environment. Without it the route
   answers `503` by design, so a free deployment would otherwise log a failed
   invocation every day.
-- `NEXT_PUBLIC_SITE_URL` must be the deployed origin, not `localhost`, because
+- `SITE_URL` must be the deployed origin, not `localhost`, because
   the manage link in the calendar invitation is built from it.
 - Deployment happens from the Vercel dashboard, not the CLI, so no local Vercel
   login or `.vercel` link is required.

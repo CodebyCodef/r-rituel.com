@@ -44,7 +44,7 @@ export function createBookingDeps(overrides: Partial<BookingDeps> = {}): Booking
     now: () => new Date(),
     newId: createBookingId,
     newToken: createCancelToken,
-    siteUrl: resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
+    siteUrl: resolveSiteUrl(process.env.SITE_URL),
     onUpstreamError: (error) => alertOnGoogleError("booking", error),
     ...overrides,
   };
