@@ -27,6 +27,19 @@ cron cadence change.
 - `docs/adr/0004-deployment-vercel-hobby.md` — new; supersedes only the
   15-minute cadence in ADR-0003.
 - `docs/adr/README.md` — table caught up with 0002 accepted, 0003 and 0004.
+- `src/lib/site-url.ts`, `src/lib/site-url.test.ts` — new. Normalises
+  `NEXT_PUBLIC_SITE_URL`: adds `https://` to a bare host, drops paths, falls
+  back to localhost, never throws.
+- `src/app/layout.tsx`, `src/lib/server/deps.ts`, `src/lib/server/demo.ts` —
+  use `resolveSiteUrl` instead of reading the env value directly.
+
+## First deploy failure
+
+Vercel build exited 1 while the same commit built locally. Root cause: the
+dashboard value was `rrituel.com`, so `new URL()` in `layout.tsx` threw
+`ERR_INVALID_URL` during page-data collection. Reproduced locally with
+`NEXT_PUBLIC_SITE_URL=rrituel.com npm run build` (exit 1, `input: 'rrituel.com'`).
+After the `resolveSiteUrl` change the same command builds clean.
 
 ## Decisions
 

@@ -712,9 +712,9 @@
     "semantic_hash": ""
   },
   "src/app/layout.tsx": {
-    "mtime": 1795197643.7839077,
-    "seen": 1795198069.7262838,
-    "ast_hash": "ee56c6ba3dbf5eb525e6b3a6e864f05c",
+    "mtime": 1795460341.2093616,
+    "seen": 1795460464.5772116,
+    "ast_hash": "c4a31517f5167194749ca123cb364de8",
     "semantic_hash": ""
   },
   "src/app/page.tsx": {
@@ -838,9 +838,9 @@
     "semantic_hash": "e581c3d4bd8d9349a5b92d27b62f49c6"
   },
   "src/lib/server/deps.ts": {
-    "mtime": 1795201100.264763,
-    "seen": 1795201278.8213742,
-    "ast_hash": "9cced18d58a346afd4c4f3e1a92b394c",
+    "mtime": 1795460355.0684993,
+    "seen": 1795460464.5772953,
+    "ast_hash": "57a485ee40205ab8830ab6aeb3c43361",
     "semantic_hash": ""
   },
   "src/lib/slots.test.ts": {
@@ -2512,9 +2512,9 @@
     "semantic_hash": ""
   },
   "src/lib/server/demo.ts": {
-    "mtime": 1795194446.3089123,
-    "seen": 1795198069.7263162,
-    "ast_hash": "a5d91bc44fe9ea52e09d4c37141f9231",
+    "mtime": 1795460355.0684993,
+    "seen": 1795460464.5772917,
+    "ast_hash": "ebdc070343d5db6ee03cab6f8890d766",
     "semantic_hash": ""
   },
   "src/lib/server/resolve.test.ts": {
@@ -2638,9 +2638,21 @@
     "semantic_hash": ""
   },
   "docs/sessions/2026-11-23-vercel-hobby-deploy.md": {
-    "mtime": 1795459415.6449583,
-    "seen": 1795459440.3268013,
-    "ast_hash": "d6521136490b5950a9c2a4dfeb4b40ad",
+    "mtime": 1795460434.1779954,
+    "seen": 1795460464.5780668,
+    "ast_hash": "1dc360c884f5f27716d3f48944425b39",
+    "semantic_hash": ""
+  },
+  "src/lib/site-url.test.ts": {
+    "mtime": 1795460323.203689,
+    "seen": 1795460464.5773056,
+    "ast_hash": "e7a30827cb1a1b20dd49669d57811835",
+    "semantic_hash": ""
+  },
+  "src/lib/site-url.ts": {
+    "mtime": 1795460341.2052352,
+    "seen": 1795460464.5773098,
+    "ast_hash": "7c972b79237397b71736a4be967ae10e",
     "semantic_hash": ""
   },
   "package-lock.json": {
