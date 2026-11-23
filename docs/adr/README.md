@@ -15,4 +15,6 @@ Rules:
 | ADR | Title | Status |
 | --- | --- | --- |
 | 0001 | Agent tooling and project memory baseline | Accepted |
-| 0002 | Technology stack | Proposed |
+| 0002 | Technology stack | Accepted |
+| 0003 | Google integration: Calendar for time, Sheets for the record | Accepted |
+| 0004 | Deployment on Vercel Hobby with a daily reconciliation cron | Accepted |

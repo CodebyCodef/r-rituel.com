@@ -7,7 +7,7 @@ import { bookingMode, resolveBookingDeps } from "@/lib/server/resolve";
 export const dynamic = "force-dynamic";
 
 /**
- * GET /api/cron/reconcile — scheduled every 15 minutes by vercel.json.
+ * GET /api/cron/reconcile — scheduled once a day by vercel.json (Hobby plan).
  *
  * Calendar is the authority for time; this job only writes status to the Sheet.
  * The demo's in-memory store is deliberately skipped: it has no Calendar to
